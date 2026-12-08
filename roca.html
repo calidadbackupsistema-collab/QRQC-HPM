@@ -364,6 +364,89 @@ html[data-theme="black"] .ish-logl{color:#c9cbd1}
 @media print{.tw .no-print{display:none!important}.ish-scroll{overflow:visible}.ish-svg{min-width:0}.tw .tb-wrap{overflow:visible}}
 html[data-theme="black"] .tw .sg button.on,html[data-theme="black"] .tw .mini.pri,html[data-theme="black"] .ish .sg button.on,html[data-theme="black"] .ish .ish-sg button.on{background:#e6e7ea!important;color:#15161a!important}
 html[data-theme="black"] .ish .ish-tag{background:#e6e7ea!important;color:#15161a!important}
+</style><style id="train-css">/* ===== ENTRENAMIENTO ===== */
+.mode-switch{display:flex;gap:4px;width:fit-content;margin:6px auto 2px;padding:4px;border-radius:999px;background:rgba(8,16,28,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:6}
+.mode-switch button{border:0;background:transparent;color:#cfe3f3;font:700 13px/1 'Manrope',system-ui,sans-serif;letter-spacing:.04em;padding:10px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.mode-switch button:hover{color:#fff}
+.mode-switch button.on{background:#19E3CF;color:#04202a}
+body.train-mode .mode-switch button.on{background:#FFD26F;color:#2a1c00}
+.mode-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.train-mode .rcard .rc-chip{background:rgba(255,210,111,.16);color:#FFD26F;border-color:rgba(255,210,111,.45)}
+#trainScreen.trn{--tc:#66D4FF;position:relative;width:min(1180px,calc(100% - 32px));max-width:none;margin:36px auto 30px;padding:26px;border-radius:30px;color:#EAF3FB;background:linear-gradient(150deg,rgba(18,24,34,.97),rgba(8,11,17,.98));border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.07)}
+#trainScreen[hidden]{display:none!important}
+#trainScreen *{box-sizing:border-box}
+.trn-head{display:grid;grid-template-columns:auto minmax(0,1fr) 150px;gap:18px;align-items:center;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.trn-back,.trn-btn{font:700 13px/1.2 'Manrope',system-ui,sans-serif;border-radius:12px;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#EAF3FB;padding:10px 14px}
+.trn-back:hover,.trn-btn:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.trn-btn:disabled{opacity:.35;cursor:not-allowed}
+.trn-btn.pri{background:var(--tc);color:#06121c;border-color:var(--tc)}
+.trn-btn.pri:hover:not(:disabled){filter:brightness(1.1);background:var(--tc)}
+.trn-btn.pri.is-done{background:transparent;color:var(--tc)}
+.trn-ttl small{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--tc)}
+.trn-ttl h2{margin:6px 0 4px;font:700 clamp(22px,3vw,32px)/1.1 'Manrope',sans-serif;letter-spacing:-.02em;color:#fff}
+.trn-ttl p{margin:0;color:#9db2c6;font-size:14px}
+.trn-prog{text-align:right}.trn-prog b{font:800 28px/1 'Manrope',sans-serif;color:var(--tc)}
+.trn-prog i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:6px 0 4px;overflow:hidden}
+.trn-prog s{display:block;height:100%;background:var(--tc);text-decoration:none;transition:width .4s}
+.trn-prog small{color:#8aa0b5;font-size:11px}
+.trn-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
+.trn-tab{border:1px solid rgba(255,255,255,.16);background:transparent;color:#b9cadb;font:700 13px/1 'Manrope',sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.trn-tab em{font-style:normal;font-size:11px;opacity:.8}.trn-tab em.ok{color:#18d65a;opacity:1}
+.trn-tab.on{background:var(--tc);color:#06121c;border-color:var(--tc)}.trn-tab.on em{color:inherit}
+.trn-tab.lock{opacity:.5;cursor:not-allowed}
+.trn-lock{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,210,111,.1);border:1px solid rgba(255,210,111,.3);color:#FFD26F;font-size:13.5px}
+.trn-body{margin-top:14px}
+.trn-guide{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.trn-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.trn-steps button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#c4d3e2;padding:10px 12px;border-radius:12px;cursor:pointer;font:600 13px/1.25 'Manrope',sans-serif}
+.trn-steps i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 'Manrope',sans-serif;font-style:normal;border:1.5px solid rgba(255,255,255,.3)}
+.trn-steps button.on{border-color:var(--tc);background:rgba(255,255,255,.08);color:#fff}.trn-steps button.on i{border-color:var(--tc);color:var(--tc)}
+.trn-steps button.done i{background:#18d65a;border-color:#18d65a;color:#04210f}
+.trn-card{padding:22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.trn-card h3{margin:6px 0 14px;font:700 22px/1.2 'Manrope',sans-serif;color:#fff}
+.trn-card p{margin:0 0 12px;line-height:1.6;font-size:15px;color:#d8e4ef;max-width:72ch}
+.trn-k{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tc)}
+.trn-lbl{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8aa0b5;margin:4px 0 6px}
+.trn-ex{margin:14px 0;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.28);border-left:3px solid var(--tc)}.trn-ex p{margin:0;font-size:14px;color:#c9d8e6}
+.trn-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:18px}
+.trn-act.sticky{position:sticky;bottom:10px;padding:12px 14px;border-radius:16px;background:rgba(10,14,21,.94);border:1px solid rgba(255,255,255,.14);z-index:5}
+.trn-cnt{font-size:13px;color:#9db2c6}.trn-cnt b{color:#fff}
+.trn-intro{max-width:760px}
+.trn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.trn-stats div{padding:12px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08)}
+.trn-stats small{display:block;color:#8aa0b5;font-size:11px;margin-bottom:6px}.trn-stats b{font:800 20px/1 'Manrope',sans-serif;color:#fff}.trn-stats b.ok{color:#18d65a;font-size:15px}
+.trn-case{margin-bottom:14px}
+.trn-q{margin:0 0 12px;padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.trn-q.good{border-color:rgba(24,214,90,.55)}.trn-q.bad{border-color:rgba(228,8,58,.6)}
+.trn-qh{display:flex;gap:12px;align-items:flex-start}.trn-qh p{margin:0;font-weight:600;font-size:15px;line-height:1.5;color:#fff}
+.trn-qh i{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--tc);color:#06121c;font:800 13px/1 'Manrope',sans-serif;font-style:normal}
+.trn-opts{display:grid;gap:8px;margin-top:12px}
+.trn-opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:11px 13px;border-radius:12px;cursor:pointer;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#dbe7f2;font:500 14px/1.4 'Manrope',sans-serif}
+.trn-opt b{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);font-size:11px}
+.trn-opt:hover:not(:disabled){background:rgba(255,255,255,.09)}
+.trn-opt.on{border-color:var(--tc);background:rgba(255,255,255,.1);color:#fff}.trn-opt.on b{background:var(--tc);color:#06121c;border-color:var(--tc)}
+.trn-opt.right{border-color:#18d65a;background:rgba(24,214,90,.14);color:#fff}.trn-opt.right b{background:#18d65a;color:#04210f;border-color:#18d65a}
+.trn-opt.wrong{border-color:#e4083a;background:rgba(228,8,58,.16)}.trn-opt.wrong b{background:#e4083a;color:#fff;border-color:#e4083a}
+.trn-opt:disabled{cursor:default}
+.trn-num{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.trn-num input{width:180px;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);color:#fff;font:700 16px/1 'Manrope',sans-serif}
+.trn-num input:focus{outline:2px solid var(--tc);outline-offset:1px}
+.trn-num small{color:#8aa0b5;font-size:12px}.trn-key{font-size:13px;color:#cfe3f3}.trn-key b{color:#18d65a}
+.trn-why{margin:12px 0 0!important;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.28);font-size:13.5px!important;color:#c9d8e6!important}
+.trn-result{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;padding:16px 18px;margin-bottom:14px;border-radius:18px;font-size:15px}
+.trn-result b{font:800 20px/1 'Manrope',sans-serif;letter-spacing:.04em}
+.trn-result.ok{background:rgba(24,214,90,.14);border:1px solid rgba(24,214,90,.55);color:#9ff3bd}
+.trn-result.ko{background:rgba(228,8,58,.14);border:1px solid rgba(228,8,58,.55);color:#ffb2c0}
+#trBack{position:fixed;left:14px;bottom:14px;z-index:8900;border:0;border-radius:999px;padding:12px 18px;background:#FFD26F;color:#2a1c00;font:800 13px/1 'Manrope',system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+#trBack[hidden]{display:none}
+html[data-theme="black"] #trainScreen.trn{background:linear-gradient(150deg,#16171b,#0b0b0d);border-color:#2a2c32}
+html[data-theme="black"] .mode-switch button.on,html[data-theme="black"] body.train-mode .mode-switch button.on{background:#e6e7ea;color:#0b0b0d}
+html[data-theme="black"] #trainScreen.trn{--tc:#e6e7ea!important}
+html[data-theme="black"] .trn-btn.pri,html[data-theme="black"] .trn-tab.on,html[data-theme="black"] .trn-qh i,html[data-theme="black"] .trn-opt.on b{color:#0b0b0d}
+html[data-theme="black"] .trn-btn.pri.is-done{background:transparent;color:#e6e7ea}
+html[data-theme="black"] #trBack{background:#e6e7ea;color:#0b0b0d}
+@media(max-width:900px){.trn-guide{grid-template-columns:1fr}.trn-steps{flex-direction:row;overflow-x:auto;padding-bottom:4px}.trn-steps li{flex:0 0 auto}.trn-steps button{width:auto;white-space:nowrap}.trn-head{grid-template-columns:1fr}.trn-prog{text-align:left}.trn-stats{grid-template-columns:repeat(2,1fr)}#trainScreen.trn{padding:16px;border-radius:22px;width:calc(100% - 16px)}.mode-switch button{padding:9px 14px}#trBack{bottom:70px}#trainScreen.trn{margin-bottom:96px}}
+@media print{#trainScreen,#trBack,.mode-switch{display:none!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&display=swap" rel="stylesheet"><style id="black-edition">/* ===== BLACK EDITION ===== */
 html[data-theme="black"]{--bg:#09090b;--surface:#16171b;--surface-alt:#202227;--ink:#f2f2f2;--ink-soft:#8b8d94;--ink-faint:#6d6f77;--line:#2a2c32;--line-strong:#34363c;--accent:#d4d6db;--accent-ink:#f2f2f2;--accent-soft:#202227;--cyan:#d4d6db;--success:#18d65a;--success-bg:rgba(24,214,90,.12);--warning:#d4d6db;--warning-bg:#202227;--danger:#e4083a;--danger-bg:rgba(228,8,58,.14);--k:#09090b;--k2:#16171b;--t:#d4d6db;--t2:#f2f2f2;--tink:#0f1013;--w-dark:#09090b;--w-dark2:#16171b;--w-cyan:#d4d6db;--w-lime:#f2f2f2;--w-orange:#e4083a;--w-glow:rgba(228,8,58,.25);--bk-carbon:#0f1013;--bk-dark:#2a2c32;--bk-mid:#6d6f77;--bk-light:#d4d6db;--bk-green:#18d65a;--bk-red:#e4083a}
 html[data-theme="black"] body{font-family:'Oxanium',system-ui,sans-serif!important;background:#09090b!important;color:#f2f2f2}
@@ -479,6 +562,7 @@ html[data-theme="black"] .dm-rail{gap:0}
 <section class="portal-screen" id="homeScreen"><video id="homeVideo" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><div class="home-veil"></div>
  <div class="portal-shell">
   <div class="portal-head"><div class="portal-brand"><div class="logo-box"><img class="hpm-logo" alt="Hyundai Polytech México"></div><div><h1 data-i18n="portal_title">Centro de Resolución de Problemas</h1><p data-i18n="portal_sub">Seleccione la metodología adecuada para documentar, analizar y verificar.</p></div></div><div class="portal-lang"><a class="hpm-xlink" href="index.html" title="QRQC-D">QRQC-D ↗</a></div><div class="portal-lang lang-switch" data-i18n-aria-label="aria_language"><button class="lang-btn" data-lang="es" type="button">ES</button><button class="lang-btn" data-lang="ko" type="button">한국어</button><button class="lang-btn" data-lang="en" type="button">EN</button></div></div>
+  <div class="mode-switch no-print" id="modeSwitch" role="group" aria-label="Modo"><button type="button" data-mode="tools" class="on" data-i18n="tr_mode_tools">Herramientas</button><button type="button" data-mode="train" data-i18n="tr_mode_train">Entrenamiento</button></div>
   <div class="portal-stage" id="portalStage">
   <div class="ring-stage" id="particleStage" aria-label="Selector interactivo de metodologías">
    <div class="p-info" id="pInfo" aria-live="polite"><span class="p-info-k" id="pInfoK"></span><strong id="pInfoT"></strong><small id="pInfoS"></small></div>
@@ -516,6 +600,8 @@ html[data-theme="black"] .dm-rail{gap:0}
 <section class="container module-container" id="dmaicApp" hidden><div class="module-toolbar no-print"><button class="light" onclick="showHome()" data-i18n="btn_home">⌂ Inicio</button><button class="primary" onclick="newDMAIC()" data-i18n="btn_new_dmaic">＋ Nuevo DMAIC</button><button class="success" onclick="saveDMAIC()" data-i18n="btn_save">💾 Guardar</button><button onclick="window.print()" data-i18n="btn_print">🖨 Imprimir / PDF</button><button class="light" onclick="sendToQrqcd('dmaic')" data-i18n="btn_send_qrqcd">📋 Enviar a QRQC-D</button>
   <label class="doe-toggle" title="DOE"><input type="checkbox" class="doe-cb" data-t="dmaic" onchange="doeToggled('dmaic',this)"><span data-i18n="doe_toggle">¿Requiere DOE? (causa raíz no encontrada)</span></label><span class="feedback" id="dmaicSaveState"></span></div><main class="card module-sheet" id="dmaicForm"></main></section>
 <section class="container module-container" id="doeApp" hidden><div class="module-toolbar no-print"><button class="light" onclick="showHome()" data-i18n="btn_home">⌂ Inicio</button><button class="primary" onclick="newDOE()" data-i18n="btn_new_doe">＋ Nuevo DOE</button><button class="success" onclick="saveDOE()" data-i18n="btn_save">💾 Guardar</button><button onclick="window.print()" data-i18n="btn_print">🖨 Imprimir / PDF</button><button class="light" onclick="sendToQrqcd('doe')" data-i18n="btn_send_qrqcd">📋 Enviar a QRQC-D</button><span class="feedback" id="doeSaveState"></span></div><main class="card module-sheet" id="doeForm"></main></section>
+<section class="container trn" id="trainScreen" hidden></section>
+<button id="trBack" class="no-print" type="button" hidden onclick="openTraining(trReturn)"></button>
 <footer class="app-footer" id="appFooter" data-i18n="footer" hidden>Hyundai Polytech México · Sistema de gestión de calidad</footer>
 <script>
 /* Configuración Firebase de HPM (valores públicos por diseño; la seguridad la dan Authentication + firestore.rules) */
@@ -1743,6 +1829,384 @@ h_test:'검정 유형',h_t_one:'평균 1개 vs 목표값',h_t_two:'평균 2개 (
 h_demo_one:'left##인장 강도 (MPa)######44.1 45.3 43.8 44.6 45.0 43.9 44.4 44.8 43.5 44.2 44.7 44.0##45',h_demo_two:'two##부품 중량 (g)##금형 A##금형 B##12.41 12.38 12.45 12.40 12.43 12.39 12.44 12.42 12.37 12.41##12.52 12.47 12.55 12.50 12.49 12.53 12.46 12.51 12.54 12.48',h_demo_prop:'right##스크래치 부품##개선 전##개선 후##18/400##7/400',
 b_def:'불량 수',b_units:'검사 수량',b_opp:'단위당 기회 수',b_need:'DPMO와 시그마 수준을 계산하려면 불량 수와 수량을 입력하세요.',b_yield:'수율',b_sigma:'시그마 수준',
 w_c_charter:'항목|내용',w_r_charter:'문제 (무엇을, 어디서, 얼마나)|SMART 목표와 기한|범위 (포함 / 제외)|팀과 역할|주요 일정',w_c_sipoc:'공급자 (S)|입력 (I)|프로세스 (P)|출력 (O)|고객 (C)',w_c_voc:'고객의 소리|요구사항|CTQ (품질 핵심 특성)|규격',w_c_plan:'변수 (Y / X)|운영적 정의|계측기 / 방법|표본과 주기|담당자',w_c_grr:'계측기 / 특성|%R&R|ndc|판정 (<10% 적합 · 10–30% 조건부 · >30% 부적합)',w_c_sel:'해결안|영향 (1/3/9)|용이성 (1/3/9)|점수|결정 / 담당자',w_c_doe:'인자|낮은 수준|높은 수준|반응에 미치는 효과|최적 설정',w_c_pilot:'파일럿 조치|범위 (라인 / 로트)|날짜|개선 전|개선 후|목표 달성 여부',w_c_cplan:'특성 / 공정|관리 방법|크기와 주기|담당자|이탈 시 대응',w_c_spc:'특성|관리도 유형 (X-R, I-MR, p, np)|관리 한계 (LCL / UCL)|주기|대응',w_c_std:'개정할 표준|문서 (PFMEA, CP, WI, SOP)|담당자|날짜|완료'});
+
+Object.assign(I18N.es,{
+tr_mode_tools:'Herramientas',tr_mode_train:'Entrenamiento',tr_chip:'Entrenamiento',tr_code:'CURSO',tr_ring_hint:'Arrastra para girar · clic en la tarjeta frontal para abrir su entrenamiento',tr_open:'Iniciar entrenamiento',tr_back_home:'Inicio',tr_back_train:'Volver al entrenamiento',tr_progress:'avance',
+tr_tab_guide:'Guía paso a paso',tr_tab_theory:'Examen teórico',tr_tab_pract:'Examen práctico',tr_locked:'Completa y marca los 5 pasos de la guía para desbloquear los dos exámenes.',
+tr_step:'Paso {n} de {m}',tr_do:'Qué hacer',tr_ex:'Ejemplo guiado',tr_practice:'Practicar en la herramienta',tr_done:'Marcar paso como hecho',tr_done_ok:'✔ Paso completado',tr_prev:'Anterior',
+tr_th_intro:'{n} preguntas de opción múltiple sobre conceptos y criterios de la herramienta. Mínimo aprobatorio: {m}%.',tr_pr_intro:'Caso práctico con {n} preguntas: calcula, clasifica y decide como lo harías en piso. Mínimo aprobatorio: {m}%.',
+tr_best:'Mejor resultado',tr_att:'Intentos',tr_min:'Mínimo',tr_status:'Estado',tr_pass:'APROBADO',tr_fail:'NO APROBADO · mínimo {m}%',tr_start:'Comenzar examen',tr_retry:'Reintentar',tr_submit:'Calificar examen',tr_answered:'respondidas',tr_score:'{s} de {n} correctas · {p}%',
+tr_case:'Caso práctico',tr_answer_ph:'Tu respuesta',tr_tol:'Tolerancia ±{t} · usa punto decimal',tr_right:'Respuesta correcta',
+tr_sub_8d:'Entrena el 8D: de la contención al cierre',tr_sub_9b:'Entrena la auditoría de los nueve básicos',tr_sub_2p:'Entrena el comparativo antes y después',tr_sub_dmaic:'Entrena las 5 fases del Six Sigma',tr_sub_doe:'Entrena el diseño factorial 2^k',
+tr_desc_8d:'Aprende a llevar un problema de cliente de D1 a D8: equipo, descripción, contención, causa raíz, acciones, verificación, prevención y cierre. Incluye guía práctica y dos exámenes.',tr_desc_9b:'Aprende a auditar los nueve básicos del proceso ante IPPM altos, scrap o paros, y a cerrar con un plan PDCA verificado. Incluye guía práctica y dos exámenes.',tr_desc_2p:'Aprende a documentar una mejora evidente con paneles antes y después, contención y verificación. Incluye guía práctica y dos exámenes.',tr_desc_dmaic:'Aprende a recorrer Definir, Medir, Analizar, Mejorar y Controlar eligiendo la herramienta correcta en cada fase. Incluye guía práctica y dos exámenes.',tr_desc_doe:'Aprende a planear, correr e interpretar un experimento factorial 2^k de 2 a 5 factores. Incluye guía práctica y dos exámenes.',
+tr_8d_s1:'D1–D2 · Equipo y problema|Forma el equipo (líder, calidad, producción, ingeniería) y describe el problema con datos: qué, dónde, cuándo y cuánto. Sin culpables y sin causas supuestas.|Ejemplo: 12 de 500 piezas Insulator con rebaba, lote 2,400, línea 3, detectado por el cliente (2.4%).',
+tr_8d_s2:'D3 · Contención|Protege al cliente de inmediato: segrega e inspecciona al 100% el inventario en planta, en tránsito y en el cliente. Define responsable y fecha. Es temporal.|Ejemplo: inspección 100% en GP12 de 3,000 piezas y certificación de embarques con etiqueta verde.',
+tr_8d_s3:'D4 · Causa raíz|Usa Ishikawa y 5 Porqués. Separa la causa de ocurrencia, la de detección y la sistémica, y verifica cada una con datos, no con opiniones.|Ejemplo: ocurrencia = fuerza de cierre baja; detección = el plan de control no incluía rebaba; sistémica = no se revisan parámetros tras cambio de molde.',
+tr_8d_s4:'D5–D6 · Acción y verificación|Define una acción correctiva permanente para cada causa, con responsable y fecha. Verifica en piso con el checklist de auditoría que de verdad funciona.|Ejemplo: subir la fuerza de cierre, agregar rebaba al plan de control y auditar 3 turnos sin rebaba.',
+tr_8d_s5:'D7–D8 · Prevención y cierre|Actualiza PFMEA, plan de control e instrucciones; replica la solución a procesos similares. Cierra el reporte y reconoce al equipo.|Ejemplo: PFMEA rev. C, plan de control rev. D y lección aprendida compartida con las líneas 1 y 2.',
+tr_8d_t1:'¿Cuándo se recomienda usar un 8D?|Para problemas de cliente o complejos que requieren análisis sistemático|Solo para scrap menor con solución obvia|Únicamente para auditar IPPM internos|0|El 8D es para problemas externos o complejos; lo evidente va en 2 Panel y lo interno en 9B.',
+tr_8d_t2:'¿Cuál es el objetivo de D3 (contención)?|Encontrar la causa raíz|Proteger al cliente de inmediato mientras se analiza|Reconocer al equipo|1|La contención es temporal: protege al cliente sin esperar la causa raíz.',
+tr_8d_t3:'Un buen Problem Statement (D2) incluye…|Quién tuvo la culpa|La causa probable y su solución|Qué, dónde, cuándo y cuánto, con datos|2|Describe el hecho con datos, sin culpables ni soluciones anticipadas.',
+tr_8d_t4:'Una causa raíz de detección es…|La condición que hizo que el defecto se generara|La falla del control que permitió que el defecto llegara al cliente|Siempre la falta de capacitación|1|Ocurrencia: por qué se generó. Detección: por qué no se atrapó. Sistémica: por qué el sistema lo permitió.',
+tr_8d_t5:'¿Cuándo se detienen los 5 Porqués?|Cuando se llega a una persona responsable|Cuando se llega a una causa accionable que, eliminada, evita la recurrencia, y se puede verificar|Al hacer exactamente cinco preguntas|1|El número 5 es una guía: se para en una causa accionable y verificable.',
+tr_8d_t6:'La acción correctiva permanente (D5)…|Elimina la causa raíz y permite retirar la contención|Es lo mismo que inspeccionar al 100%|No necesita responsable ni fecha|0|La contención se retira cuando la corrección permanente está verificada.',
+tr_8d_t7:'¿Qué se confirma en D6?|Que el cliente aceptó el reporte|Que la acción correctiva realmente funciona en piso|Que se pagó la penalización|1|D6 verifica en piso, con evidencia, la efectividad de la acción.',
+tr_8d_t8:'La prevención de recurrencia (D7) incluye…|Solo cerrar el reporte|Cambiar al líder del equipo|Actualizar PFMEA, plan de control e instrucciones y replicar a procesos similares|2|Prevenir es cambiar el sistema para que el problema no vuelva, ni aquí ni en procesos parecidos.',
+tr_8d_ps:'Caso: el cliente reporta 12 piezas con rebaba en una muestra de 500 recibidas del lote 2,400 del Insulator (línea 3). En planta hay 3,000 piezas en inventario y 1,200 en tránsito. El análisis encontró que la fuerza de cierre es baja (por eso ocurre) y que el plan de control no incluía inspección de rebaba (por eso no se detectó).',
+tr_8d_p1:'¿Qué porcentaje de piezas con rebaba reporta el cliente en su muestra? (dato para D2)|n|2.4|0.05|12 / 500 = 2.4%.',
+tr_8d_p2:'¿Cuántas piezas debes contener como mínimo si inspeccionas al 100% el inventario de planta y el de tránsito?|n|4200|0|3,000 + 1,200 = 4,200 piezas, además de lo que esté en el cliente.',
+tr_8d_p3:'El plan de control no incluía inspección de rebaba. ¿Qué tipo de causa raíz es?|m|Ocurrencia~Detección~Sistémica|1|No atrapó el defecto: es una causa de detección. La fuerza de cierre baja es la de ocurrencia.',
+tr_8d_p4:'Tras subir la fuerza de cierre auditas tres turnos en piso con el checklist y no hay rebaba. ¿Dónde se documenta?|m|D4~D6~D8|1|D6 verifica en piso que la acción correctiva funciona.',
+tr_9b_s1:'Fase 1 · Definir|Describe el problema interno y el indicador afectado: IPPM en GP12, scrap o paro de máquina. Cuantifícalo (qué, dónde, cuánto).|Ejemplo: línea 3, GP12 encontró 7 NOK en 2,000 piezas = 3,500 IPPM contra una meta de 1,000.',
+tr_9b_s2:'Fase 2 · Auditar los nueve básicos|Recorre cada básico en el piso, en el lugar del trabajo. Marca OK o NOK con evidencia objetiva: foto, registro u observación directa.|Ejemplo: la instrucción de trabajo no está en la estación y el operador usa una versión impresa antigua = NOK con foto.',
+tr_9b_s3:'Analizar los hallazgos|Prioriza los NOK que explican el problema. Pregunta por qué existe cada condición anormal; no te quedes en el síntoma.|Ejemplo: la instrucción no está porque no hay un responsable de distribuir las revisiones al piso.',
+tr_9b_s4:'Fase 3 · Plan de acción (PDCA)|Define una acción para cada NOK relevante, con responsable y fecha. Es el Plan y el Do del ciclo PDCA.|Ejemplo: colocar la instrucción vigente en todas las estaciones y asignar al supervisor como responsable de revisiones.',
+tr_9b_s5:'Verificar y cerrar|Verifica la efectividad con el indicador, no solo que la acción se ejecutó. Si el indicador no mejora, reabre; si el problema persiste sin NOK claros, escala a 8D o DOE.|Ejemplo: IPPM de la línea 3 por debajo de 1,000 durante 4 semanas seguidas.',
+tr_9b_t1:'¿Cuándo se recomienda la auditoría 9B?|Para reclamos externos complejos del cliente|Para problemas internos: IPPM altos en GP12, scrap elevado o paros de máquina|Cuando la solución es evidente y solo falta mostrar fotos|1|9B es para problemas internos de la compañía y del proceso.',
+tr_9b_t2:'¿Qué revisa la 9B?|Las condiciones lógicas del proceso y sus posibles fallas|Solo los registros de capacitación|Únicamente la facturación del cliente|0|Revisa las condiciones lógicas del proceso y dónde podrían fallar.',
+tr_9b_t3:'¿Qué evidencia es válida para marcar un básico como OK?|Que alguien lo afirma de palabra|Un registro, foto u observación directa en piso|Que siempre ha sido así|1|La auditoría se basa en evidencia objetiva.',
+tr_9b_t4:'Un hallazgo NOK en la auditoría requiere…|Una acción con responsable y fecha|Solo ser anotado|Que se ignore si el operador no está de acuerdo|0|Todo NOK relevante entra al plan de acción con responsable y fecha.',
+tr_9b_t5:'¿Dónde se realiza la auditoría de los nueve básicos?|En la oficina, con los reportes|En el piso, en la estación donde ocurre el trabajo|Por correo electrónico|1|Se audita en el lugar del trabajo, observando el proceso real.',
+tr_9b_t6:'En el ciclo PDCA, ¿qué es Check?|Escribir el plan|Verificar con el indicador que la acción fue efectiva|Capacitar al personal|1|Check compara el resultado contra la meta para confirmar la efectividad.',
+tr_9b_t7:'¿Qué significa activar el interruptor ¿Requiere DOE?|Que la causa raíz no se encontró y se necesita experimentar|Que el reporte ya está cerrado|Que el cliente pidió un DOE|0|Se activa cuando la causa raíz no fue encontrada con el análisis actual.',
+tr_9b_t8:'IPPM significa…|Piezas defectuosas por millón detectadas internamente|Inspecciones por parte del cliente|Índice de paros por máquina|0|IPPM: partes defectuosas por millón, medidas internamente (por ejemplo en GP12).',
+tr_9b_ps:'Caso: en la línea 3, GP12 inspeccionó 2,000 piezas y encontró 7 NOK. La meta es 1,000 IPPM. Durante la auditoría en piso se observó que la instrucción de trabajo no estaba en la estación y que el operador usaba una versión impresa antigua.',
+tr_9b_p1:'¿Cuántos IPPM tuvo la línea 3?|n|3500|1|7 / 2,000 × 1,000,000 = 3,500 IPPM.',
+tr_9b_p2:'¿Qué metodología recomienda el sistema para un problema interno con IPPM alto en GP12?|m|8D~9B~2 Panel|1|9B es para problemas internos: IPPM altos en GP12, scrap o paros.',
+tr_9b_p3:'¿Cómo registras en la auditoría la instrucción de trabajo desactualizada?|m|OK porque existe un documento~NOK con evidencia (foto) y acción asignada~Se omite por ser un detalle menor|1|Una condición anormal observada es NOK, con evidencia objetiva y acción con responsable y fecha.',
+tr_9b_p4:'¿Cuál es una verificación válida de la efectividad del plan de acción?|m|Que el responsable firme que la acción se hizo~Que el IPPM de la línea 3 baje a la meta y se mantenga~Que se imprima la instrucción nueva|1|Se verifica el resultado con el indicador, no solo que la acción se ejecutó.',
+tr_2p_s1:'Describir el problema|Escribe en una frase qué pasa, dónde y cuánto, con un dato medible. Confirma que la solución es evidente; si no lo es, usa 8D o DMAIC.|Ejemplo: rayones por roce entre piezas en el empaque: 24 de 500 revisadas (4.8%).',
+tr_2p_s2:'Panel Antes|Documenta la condición anterior con una foto clara y la medición. Será la referencia contra la que se compara.|Ejemplo: foto del empaque sin separadores y conteo de 24 piezas con rayón.',
+tr_2p_s3:'Contención y acción inmediata|Define cómo proteges al cliente mientras mejoras y cuál es la acción inmediata implementada, con responsable y fecha.|Ejemplo: revisión 100% al empacar y colocación de un separador entre piezas.',
+tr_2p_s4:'Panel Después|Toma la foto desde el mismo ángulo y mide con el mismo método. El comparativo debe ser justo: misma cantidad y mismas condiciones.|Ejemplo: 500 piezas revisadas, 3 con rayón (0.6%).',
+tr_2p_s5:'Verificar la acción|Confirma que la mejora se sostiene (verificación PDCA), cuándo se revisará de nuevo y quién lo hace. El análisis alimenta al tablero QRQC-D.|Ejemplo: auditoría semanal del uso del separador durante un mes.',
+tr_2p_t1:'¿Cuándo se usa el 2 Panel?|Cuando el problema es complejo y la causa se desconoce|Cuando la solución es evidente y puede demostrarse con un antes y después|Solo para auditorías de proceso|1|2 Panel no requiere análisis profundo porque la solución es evidente.',
+tr_2p_t2:'¿Qué muestran los dos paneles?|Dos problemas distintos|La condición antes y la condición después de la mejora|El plan y el presupuesto|1|Antes y después, con evidencia comparable.',
+tr_2p_t3:'Una buena evidencia del panel Después…|Usa el mismo ángulo y el mismo método de medición que el Antes|Puede ser cualquier foto del taller|No necesita datos|0|Para comparar de forma justa, las condiciones deben ser equivalentes.',
+tr_2p_t4:'El bloque de contención, acción inmediata y verificación sigue el ciclo…|PDCA|SIPOC|FMEA|0|Se trabaja con el ciclo PDCA: planear, hacer, verificar y actuar.',
+tr_2p_t5:'Un problema complejo con causa desconocida debe tratarse con…|2 Panel|8D, DMAIC o DOE|Solo con contención|1|2 Panel es para soluciones evidentes; lo complejo requiere análisis más profundo.',
+tr_2p_t6:'Para cuantificar la mejora conviene mostrar…|Solo la foto bonita|La reducción porcentual del defecto antes contra después|El nombre del turno|1|El porcentaje de reducción hace medible el resultado.',
+tr_2p_t7:'¿Por qué verificar la acción después de implementarla?|Para confirmar que la mejora se sostiene en el tiempo|Para cumplir un formato|Para que el panel Antes se borre|0|Una mejora que no se sostiene vuelve a generar el problema.',
+tr_2p_t8:'Al capturar un análisis en ROCA…|No ocurre nada hasta imprimir|Alimenta automáticamente el tablero QRQC-D|Se borra al cerrar la página|1|ROCA alimenta automáticamente al QRQC-D, también con el análisis parcial.',
+tr_2p_ps:'Caso: había rayones por roce entre piezas en el empaque. Antes se encontraron 24 piezas con rayón en 500 revisadas. Se colocó un separador entre piezas. Después se revisaron 500 piezas y 3 tenían rayón.',
+tr_2p_p1:'¿Qué porcentaje de piezas con rayón había antes?|n|4.8|0.05|24 / 500 = 4.8%.',
+tr_2p_p2:'¿Qué porcentaje de piezas con rayón hay después?|n|0.6|0.05|3 / 500 = 0.6%.',
+tr_2p_p3:'¿Cuál es la reducción relativa del defecto, en %?|n|87.5|0.2|(4.8 − 0.6) / 4.8 = 87.5%.',
+tr_2p_p4:'¿Por qué este caso es adecuado para 2 Panel y no para un 8D completo?|m|Porque la solución es evidente y se demuestra con un antes y después~Porque es un reclamo complejo de cliente~Porque no hay datos|0|2 Panel se usa cuando la solución es evidente y se demuestra con un comparativo.',
+tr_dmaic_s1:'Definir|Escribe el Project Charter (problema con datos, meta SMART, alcance, equipo). Completa el SIPOC y traduce la voz del cliente en CTQ.|Ejemplo: reducir el scrap de inyección de 4.8% a 2.0% en 6 meses en las líneas 1 a 3.',
+tr_dmaic_s2:'Medir|Define el plan de datos, valida el sistema de medición (R&R) y calcula la línea base con DPMO y nivel Sigma.|Ejemplo: 35 defectos en 1,000 unidades = 35,000 DPMO, nivel Sigma 3.31.',
+tr_dmaic_s3:'Analizar|Prioriza con Pareto ponderado 1/3/9 (80-20 en rojo), busca causas con Ishikawa y 5 Porqués, y comprueba con una prueba de hipótesis (Ho, Ha, 90/95/99%).|Ejemplo: Pareto con tres causas vitales; el Ishikawa apunta al regrind; la prueba t de dos moldes da p menor a 0.0001.',
+tr_dmaic_s4:'Mejorar|Selecciona soluciones con una matriz de impacto por facilidad, valida con DOE si hay varios factores y prueba en un piloto antes de extender.|Ejemplo: cambiar el molino y limpiar el regrind; piloto de dos semanas en la línea 3.',
+tr_dmaic_s5:'Controlar|Fija el plan de control, las cartas SPC y estandariza (PFMEA, instrucciones) para que la mejora se mantenga. Define la reacción ante desvíos.|Ejemplo: carta I-MR del peso de pieza, revisión semanal y plan de reacción documentado.',
+tr_dmaic_t1:'¿Cuál es el orden del DMAIC?|Definir, Medir, Analizar, Mejorar, Controlar|Medir, Definir, Controlar, Analizar, Mejorar|Analizar, Definir, Mejorar, Medir, Controlar|0|D-M-A-I-C: Definir, Medir, Analizar, Mejorar y Controlar.',
+tr_dmaic_t2:'¿Cuándo se recomienda el DMAIC?|Para proyectos grandes y de largo plazo a nivel planta, como reducir el scrap con ahorros significativos|Para cualquier defecto menor del turno|Solo para auditorías de proveedores|0|Es la herramienta Six Sigma de control estadístico para proyectos grandes.',
+tr_dmaic_t3:'En el Pareto ponderado, un voto de 9 significa…|Poco crítico|Muy crítico|Que se descarta|1|1 es menos crítico, 3 crítico y 9 muy crítico, según el criterio del equipo.',
+tr_dmaic_t4:'Con enfoque 80-20, los pocos vitales son…|Las causas que acumulan alrededor del 80% del puntaje|Las causas con menor puntaje|Todas las causas por igual|0|Son pocas causas que concentran la mayor parte del efecto; se marcan en rojo.',
+tr_dmaic_t5:'En una prueba de hipótesis, Ho representa…|Lo que el equipo quiere demostrar|La situación sin diferencia ni efecto, que se pone a prueba|Siempre el resultado del cliente|1|Ho es la hipótesis nula: no hay diferencia o efecto. Ha es la alterna.',
+tr_dmaic_t6:'Si p es menor que α…|No se rechaza Ho|Se rechaza Ho: hay evidencia estadística a favor de Ha|El experimento se anula|1|Un p menor que α indica evidencia suficiente para rechazar Ho.',
+tr_dmaic_t7:'Un nivel de confianza de 95% equivale a…|α = 0.95|α = 0.05|α = 0.5|1|α = 1 − confianza = 0.05.',
+tr_dmaic_t8:'¿Qué entrega la fase Controlar?|Plan de control, cartas SPC y estandarización|Solo el Project Charter|La lista de voces del cliente|0|Controlar mantiene la mejora: plan de control, SPC, estándares y plan de reacción.',
+tr_dmaic_ps:'Caso: proyecto de reducción de scrap en inyección. En el piloto se inspeccionaron 1,000 unidades con 35 defectos (1 oportunidad por unidad). El equipo votó 1/3/9 cinco causas y los totales fueron A=40, B=30, C=15, D=10 y E=5. Además comparó dos moldes con una prueba de hipótesis y obtuvo p = 0.031.',
+tr_dmaic_p1:'¿Cuál es el DPMO del piloto?|n|35000|1|35 / (1,000 × 1) × 1,000,000 = 35,000 DPMO.',
+tr_dmaic_p2:'Con enfoque 80%, ¿cuántas causas son los pocos vitales (en rojo)?|n|3|0|Acumulado: A 40%, B 70%, C 85%. Se incluye la causa que cruza el 80% (C); D y E son triviales.',
+tr_dmaic_p3:'Con 99% de confianza (α = 0.01) y p = 0.031, ¿qué decisión corresponde?|m|Se rechaza Ho~No se rechaza Ho~Se confirma Ha con certeza|1|0.031 es mayor que 0.01, así que no se rechaza Ho. Con 95% sí se rechazaría.',
+tr_dmaic_p4:'Para comparar el peso promedio de dos moldes con datos pegados de Excel, ¿qué prueba eliges?|m|1 media vs objetivo~2 medias (Welch)~2 proporciones|1|Son dos muestras de una variable continua: 2 medias (Welch).',
+tr_doe_s1:'Definir respuesta y factores|Elige una variable de respuesta medible y de 2 a 5 factores que puedas controlar. Define un nivel bajo (−) y uno alto (+) realistas para cada uno.|Ejemplo: respuesta = resistencia (N); A = temperatura (200 / 230 °C); B = presión (60 / 80 bar).',
+tr_doe_s2:'Planear las corridas|Un diseño 2^k tiene 2^k combinaciones. Decide cuántas réplicas (n) correrás y aleatoriza el orden para evitar sesgos.|Ejemplo: 3 factores = 2^3 = 8 corridas; con n = 2 son 16 corridas.',
+tr_doe_s3:'Ejecutar y capturar|Corre cada combinación respetando los niveles y captura la respuesta en la matriz del DOE. No omitas ninguna corrida.|Ejemplo: (1) = 45, a = 52, b = 48, ab = 60.',
+tr_doe_s4:'Calcular efectos y ANOVA|El efecto de un factor es el promedio de la respuesta en nivel alto menos el promedio en nivel bajo. Revisa el Pareto de efectos y la tabla ANOVA.|Ejemplo: efecto de A = (52 + 60)/2 − (48 + 45)/2 = 9.5.',
+tr_doe_s5:'Interpretar y confirmar|Si hay interacciones significativas, interprétalas antes que los efectos principales. Fija los factores en el mejor ajuste y corre una prueba de confirmación.|Ejemplo: A y B en nivel alto dan la mayor resistencia; se confirma con 10 piezas.',
+tr_doe_t1:'En un diseño 2^k, k es…|El número de réplicas|El número de factores, cada uno con 2 niveles|El número de respuestas|1|Con k factores de 2 niveles hay 2^k combinaciones.',
+tr_doe_t2:'La ventaja del factorial frente a mover un factor a la vez es…|Que usa menos factores|Que evalúa varios factores y sus interacciones al mismo tiempo|Que no necesita datos|1|Permite ver interacciones que un factor a la vez no detecta.',
+tr_doe_t3:'El efecto de un factor se calcula como…|Promedio en nivel alto menos promedio en nivel bajo|La suma de todas las respuestas|El mayor valor menos el menor|0|Es el cambio promedio de la respuesta al pasar de nivel bajo a alto.',
+tr_doe_t4:'Una interacción significa que…|Dos factores se miden con el mismo instrumento|El efecto de un factor depende del nivel de otro|Los factores no influyen|1|Cuando hay interacción el efecto de un factor cambia según el nivel del otro.',
+tr_doe_t5:'Sin réplicas (n = 1), ¿cómo se estima el error con 3 o más factores?|Agrupando las interacciones de orden 3 o superior, asumiendo que son despreciables|No se puede estimar nunca|Usando el promedio de las respuestas|0|Walpole, sección 15.3: se agrupan las interacciones de orden alto.',
+tr_doe_t6:'¿Para qué sirven las réplicas?|Para estimar el error puro y poder hacer la prueba F|Para reducir el número de factores|Para evitar aleatorizar|0|Sin error no hay prueba F; las réplicas lo proporcionan.',
+tr_doe_t7:'Un efecto con p menor que α es…|Estadísticamente significativo|Despreciable|Un error de captura|0|p menor que α indica evidencia de que el efecto es real.',
+tr_doe_t8:'Antes de interpretar los efectos principales conviene revisar…|El color de la gráfica|Las interacciones significativas|El nombre del archivo|1|Si hay interacción, el efecto principal por sí solo puede engañar.',
+tr_doe_ps:'Caso: experimento 2^2 sin réplicas para mejorar la resistencia (N) de una pieza. Factor A = temperatura y factor B = presión, cada uno con nivel bajo y alto. Resultados: (1) = 45, a = 52, b = 48, ab = 60.',
+tr_doe_p1:'¿Cuántas corridas tiene un diseño 2^4 sin réplicas?|n|16|0|2^4 = 16 corridas.',
+tr_doe_p2:'¿Cuál es el efecto de A? (promedio en alto − promedio en bajo)|n|9.5|0.05|(52 + 60)/2 − (48 + 45)/2 = 56 − 46.5 = 9.5.',
+tr_doe_p3:'¿Cuál es el efecto de B?|n|5.5|0.05|(48 + 60)/2 − (45 + 52)/2 = 54 − 48.5 = 5.5.',
+tr_doe_p4:'Con 2 factores y sin réplicas, ¿se puede hacer la prueba F de significancia?|m|Sí, siempre~No: no hay término de error; hay que agregar réplicas (n ≥ 2) o más factores~Sí, usando cualquier efecto como error|1|Así lo indica el sistema: con 2 factores y n = 1 no se puede estimar el error.'
+});
+
+Object.assign(I18N.en,{
+tr_mode_tools:'Tools',tr_mode_train:'Training',tr_chip:'Training',tr_code:'COURSE',tr_ring_hint:'Drag to rotate · click the front card to open its training',tr_open:'Start training',tr_back_home:'Home',tr_back_train:'Back to training',tr_progress:'progress',
+tr_tab_guide:'Step-by-step guide',tr_tab_theory:'Theory exam',tr_tab_pract:'Practical exam',tr_locked:'Complete and mark the 5 guide steps to unlock both exams.',
+tr_step:'Step {n} of {m}',tr_do:'What to do',tr_ex:'Worked example',tr_practice:'Practice in the tool',tr_done:'Mark step as done',tr_done_ok:'✔ Step completed',tr_prev:'Previous',
+tr_th_intro:'{n} multiple-choice questions on the concepts and criteria of the tool. Pass mark: {m}%.',tr_pr_intro:'Practical case with {n} questions: calculate, classify and decide as you would on the shop floor. Pass mark: {m}%.',
+tr_best:'Best score',tr_att:'Attempts',tr_min:'Minimum',tr_status:'Status',tr_pass:'PASSED',tr_fail:'NOT PASSED · minimum {m}%',tr_start:'Start exam',tr_retry:'Try again',tr_submit:'Grade exam',tr_answered:'answered',tr_score:'{s} of {n} correct · {p}%',
+tr_case:'Practical case',tr_answer_ph:'Your answer',tr_tol:'Tolerance ±{t} · use a decimal point',tr_right:'Correct answer',
+tr_sub_8d:'Train the 8D: from containment to closure',tr_sub_9b:'Train the nine-basics audit',tr_sub_2p:'Train the before and after comparison',tr_sub_dmaic:'Train the 5 Six Sigma phases',tr_sub_doe:'Train the 2^k factorial design',
+tr_desc_8d:'Learn to take a customer problem from D1 to D8: team, description, containment, root cause, actions, verification, prevention and closure. Includes a hands-on guide and two exams.',tr_desc_9b:'Learn to audit the nine basics of the process when IPPM is high or there is scrap or downtime, and to close with a verified PDCA plan. Includes a hands-on guide and two exams.',tr_desc_2p:'Learn to document an obvious improvement with before and after panels, containment and verification. Includes a hands-on guide and two exams.',tr_desc_dmaic:'Learn to run Define, Measure, Analyze, Improve and Control, choosing the right tool at each phase. Includes a hands-on guide and two exams.',tr_desc_doe:'Learn to plan, run and interpret a 2^k factorial experiment with 2 to 5 factors. Includes a hands-on guide and two exams.',
+tr_8d_s1:'D1–D2 · Team and problem|Form the team (leader, quality, production, engineering) and describe the problem with data: what, where, when and how much. No blame and no assumed causes.|Example: 12 of 500 Insulator parts with flash, lot 2,400, line 3, found by the customer (2.4%).',
+tr_8d_s2:'D3 · Containment|Protect the customer right away: segregate and 100% inspect the stock in the plant, in transit and at the customer. Set an owner and a date. It is temporary.|Example: 100% inspection at GP12 of 3,000 parts and shipment certification with a green label.',
+tr_8d_s3:'D4 · Root cause|Use Ishikawa and 5 Whys. Separate the occurrence cause, the detection cause and the systemic cause, and verify each one with data, not opinions.|Example: occurrence = low clamping force; detection = the control plan did not include flash; systemic = parameters are not reviewed after a mold change.',
+tr_8d_s4:'D5–D6 · Action and verification|Define a permanent corrective action for each cause, with an owner and a date. Verify on the floor with the audit checklist that it really works.|Example: raise the clamping force, add flash to the control plan and audit 3 shifts with no flash.',
+tr_8d_s5:'D7–D8 · Prevention and closure|Update PFMEA, control plan and instructions; replicate the fix to similar processes. Close the report and recognize the team.|Example: PFMEA rev. C, control plan rev. D and the lesson learned shared with lines 1 and 2.',
+tr_8d_t1:'When is an 8D recommended?|For customer or complex problems that need systematic analysis|Only for minor scrap with an obvious fix|Only to audit internal IPPM|0|8D is for external or complex problems; the obvious goes to 2 Panel and the internal to 9B.',
+tr_8d_t2:'What is the goal of D3 (containment)?|To find the root cause|To protect the customer immediately while the analysis runs|To recognize the team|1|Containment is temporary: it protects the customer without waiting for the root cause.',
+tr_8d_t3:'A good Problem Statement (D2) includes…|Who is to blame|The probable cause and its solution|What, where, when and how much, with data|2|It states the fact with data, with no blame and no anticipated solutions.',
+tr_8d_t4:'A detection root cause is…|The condition that made the defect occur|The control failure that let the defect reach the customer|Always a lack of training|1|Occurrence: why it was made. Detection: why it was not caught. Systemic: why the system allowed it.',
+tr_8d_t5:'When do you stop asking 5 Whys?|When you reach a responsible person|When you reach an actionable cause that, once removed, prevents recurrence and can be verified|After exactly five questions|1|The number 5 is a guide: stop at an actionable, verifiable cause.',
+tr_8d_t6:'The permanent corrective action (D5)…|Removes the root cause and allows containment to be lifted|Is the same as 100% inspection|Needs no owner or date|0|Containment is lifted once the permanent fix is verified.',
+tr_8d_t7:'What is confirmed in D6?|That the customer accepted the report|That the corrective action really works on the floor|That the penalty was paid|1|D6 verifies the effectiveness of the action on the floor, with evidence.',
+tr_8d_t8:'Recurrence prevention (D7) includes…|Only closing the report|Changing the team leader|Updating PFMEA, control plan and instructions and replicating to similar processes|2|To prevent is to change the system so the problem does not return, here or in similar processes.',
+tr_8d_ps:'Case: the customer reports 12 parts with flash in a sample of 500 received from Insulator lot 2,400 (line 3). The plant holds 3,000 parts in stock and 1,200 in transit. The analysis found that the clamping force is low (why it happens) and that the control plan had no flash inspection (why it was not detected).',
+tr_8d_p1:'What percentage of parts with flash does the customer report in the sample? (data for D2)|n|2.4|0.05|12 / 500 = 2.4%.',
+tr_8d_p2:'How many parts must you contain at minimum if you inspect 100% of plant stock and stock in transit?|n|4200|0|3,000 + 1,200 = 4,200 parts, plus whatever is at the customer.',
+tr_8d_p3:'The control plan did not include flash inspection. What type of root cause is this?|m|Occurrence~Detection~Systemic|1|It failed to catch the defect: a detection cause. Low clamping force is the occurrence cause.',
+tr_8d_p4:'After raising the clamping force you audit three shifts on the floor with the checklist and find no flash. Where is it documented?|m|D4~D6~D8|1|D6 verifies on the floor that the corrective action works.',
+tr_9b_s1:'Phase 1 · Define|Describe the internal problem and the affected indicator: IPPM at GP12, scrap or machine stop. Quantify it (what, where, how much).|Example: line 3, GP12 found 7 NOK in 2,000 parts = 3,500 IPPM against a goal of 1,000.',
+tr_9b_s2:'Phase 2 · Audit the nine basics|Walk through each basic on the floor, at the place of work. Mark OK or NOK with objective evidence: photo, record or direct observation.|Example: the work instruction is not at the station and the operator uses an old printed version = NOK with a photo.',
+tr_9b_s3:'Analyze the findings|Prioritize the NOKs that explain the problem. Ask why each abnormal condition exists; do not stop at the symptom.|Example: the instruction is missing because nobody is responsible for distributing revisions to the floor.',
+tr_9b_s4:'Phase 3 · Action plan (PDCA)|Define an action for each relevant NOK, with an owner and a date. This is the Plan and the Do of the PDCA cycle.|Example: place the current instruction at every station and make the supervisor responsible for revisions.',
+tr_9b_s5:'Verify and close|Verify effectiveness with the indicator, not just that the action was carried out. If the indicator does not improve, reopen; if the problem persists with no clear NOK, escalate to 8D or DOE.|Example: line 3 IPPM below 1,000 for 4 weeks in a row.',
+tr_9b_t1:'When is the 9B audit recommended?|For complex external customer complaints|For internal problems: high IPPM at GP12, high scrap or machine stops|When the fix is obvious and only photos are needed|1|9B is for internal problems of the company and the process.',
+tr_9b_t2:'What does the 9B review?|The logical conditions of the process and where they could fail|Only training records|Only the customer invoicing|0|It reviews the logical conditions of the process and where they could fail.',
+tr_9b_t3:'What evidence is valid to mark a basic as OK?|Someone says so|A record, photo or direct observation on the floor|That it has always been this way|1|The audit is based on objective evidence.',
+tr_9b_t4:'A NOK finding in the audit requires…|An action with an owner and a date|Only to be noted|To be ignored if the operator disagrees|0|Every relevant NOK goes into the action plan with an owner and a date.',
+tr_9b_t5:'Where is the nine-basics audit carried out?|In the office, from reports|On the floor, at the station where the work happens|By email|1|It is audited at the place of work, observing the real process.',
+tr_9b_t6:'In the PDCA cycle, what is Check?|Writing the plan|Verifying with the indicator that the action was effective|Training the staff|1|Check compares the result with the goal to confirm effectiveness.',
+tr_9b_t7:'What does turning on the Needs DOE switch mean?|That the root cause was not found and experimentation is needed|That the report is already closed|That the customer asked for a DOE|0|It is turned on when the root cause was not found with the current analysis.',
+tr_9b_t8:'IPPM stands for…|Defective parts per million detected internally|Inspections by the customer|Index of machine stops|0|IPPM: defective parts per million, measured internally (for example at GP12).',
+tr_9b_ps:'Case: on line 3, GP12 inspected 2,000 parts and found 7 NOK. The goal is 1,000 IPPM. During the floor audit it was observed that the work instruction was not at the station and that the operator was using an old printed version.',
+tr_9b_p1:'How many IPPM did line 3 have?|n|3500|1|7 / 2,000 × 1,000,000 = 3,500 IPPM.',
+tr_9b_p2:'Which methodology does the system recommend for an internal problem with high IPPM at GP12?|m|8D~9B~2 Panel|1|9B is for internal problems: high IPPM at GP12, scrap or stops.',
+tr_9b_p3:'How do you record the outdated work instruction in the audit?|m|OK because a document exists~NOK with evidence (photo) and an assigned action~Omit it as a minor detail|1|An observed abnormal condition is NOK, with objective evidence and an action with an owner and a date.',
+tr_9b_p4:'Which is a valid verification of the action plan effectiveness?|m|The owner signs that the action was done~Line 3 IPPM drops to the goal and stays there~The new instruction is printed|1|Results are verified with the indicator, not just that the action was carried out.',
+tr_2p_s1:'Describe the problem|Write in one sentence what happens, where and how much, with a measurable figure. Confirm that the solution is obvious; if it is not, use 8D or DMAIC.|Example: scratches from part-to-part rubbing in the packaging: 24 of 500 checked (4.8%).',
+tr_2p_s2:'Before panel|Document the previous condition with a clear photo and the measurement. It will be the reference for the comparison.|Example: photo of the packaging with no dividers and a count of 24 scratched parts.',
+tr_2p_s3:'Containment and immediate action|Define how you protect the customer while improving and which immediate action was implemented, with an owner and a date.|Example: 100% check when packing and a divider placed between parts.',
+tr_2p_s4:'After panel|Take the photo from the same angle and measure with the same method. The comparison must be fair: same quantity and same conditions.|Example: 500 parts checked, 3 scratched (0.6%).',
+tr_2p_s5:'Verify the action|Confirm the improvement holds (PDCA verification), when it will be checked again and by whom. The analysis feeds the QRQC-D board.|Example: weekly audit of divider use for one month.',
+tr_2p_t1:'When is 2 Panel used?|When the problem is complex and the cause unknown|When the solution is obvious and can be shown with a before and after|Only for process audits|1|2 Panel needs no deep analysis because the solution is obvious.',
+tr_2p_t2:'What do the two panels show?|Two different problems|The condition before and the condition after the improvement|The plan and the budget|1|Before and after, with comparable evidence.',
+tr_2p_t3:'Good evidence for the After panel…|Uses the same angle and the same measuring method as the Before|Can be any shop photo|Needs no data|0|To compare fairly, conditions must be equivalent.',
+tr_2p_t4:'The containment, immediate action and verification block follows the cycle…|PDCA|SIPOC|FMEA|0|It works with the PDCA cycle: plan, do, check and act.',
+tr_2p_t5:'A complex problem with an unknown cause should be handled with…|2 Panel|8D, DMAIC or DOE|Containment only|1|2 Panel is for obvious solutions; complex issues need deeper analysis.',
+tr_2p_t6:'To quantify the improvement it helps to show…|Just a nice photo|The percentage reduction of the defect, before against after|The shift name|1|The percentage reduction makes the result measurable.',
+tr_2p_t7:'Why verify the action after implementing it?|To confirm the improvement holds over time|To fill in a form|So the Before panel is erased|0|An improvement that does not hold lets the problem come back.',
+tr_2p_t8:'When you capture an analysis in ROCA…|Nothing happens until you print|It automatically feeds the QRQC-D board|It is deleted when the page closes|1|ROCA automatically feeds QRQC-D, even with a partial analysis.',
+tr_2p_ps:'Case: there were scratches from part-to-part rubbing in the packaging. Before, 24 scratched parts were found in 500 checked. A divider was placed between parts. After, 500 parts were checked and 3 were scratched.',
+tr_2p_p1:'What percentage of parts were scratched before?|n|4.8|0.05|24 / 500 = 4.8%.',
+tr_2p_p2:'What percentage of parts are scratched after?|n|0.6|0.05|3 / 500 = 0.6%.',
+tr_2p_p3:'What is the relative reduction of the defect, in %?|n|87.5|0.2|(4.8 − 0.6) / 4.8 = 87.5%.',
+tr_2p_p4:'Why is this case suited to 2 Panel and not to a full 8D?|m|Because the solution is obvious and is shown with a before and after~Because it is a complex customer complaint~Because there is no data|0|2 Panel is used when the solution is obvious and shown with a comparison.',
+tr_dmaic_s1:'Define|Write the Project Charter (problem with data, SMART goal, scope, team). Complete the SIPOC and turn the voice of the customer into CTQs.|Example: reduce molding scrap from 4.8% to 2.0% in 6 months on lines 1 to 3.',
+tr_dmaic_s2:'Measure|Define the data plan, validate the measurement system (R&R) and calculate the baseline with DPMO and Sigma level.|Example: 35 defects in 1,000 units = 35,000 DPMO, Sigma level 3.31.',
+tr_dmaic_s3:'Analyze|Prioritize with the weighted 1/3/9 Pareto (80-20 in red), look for causes with Ishikawa and 5 Whys, and check with a hypothesis test (Ho, Ha, 90/95/99%).|Example: Pareto with three vital causes; the Ishikawa points to regrind; the two-mold t-test gives p below 0.0001.',
+tr_dmaic_s4:'Improve|Select solutions with an impact-by-ease matrix, validate with DOE if there are several factors and test in a pilot before rolling out.|Example: replace the grinder and clean the regrind; two-week pilot on line 3.',
+tr_dmaic_s5:'Control|Set the control plan, SPC charts and standardize (PFMEA, instructions) so the improvement holds. Define the reaction to deviations.|Example: I-MR chart of part weight, weekly review and a documented reaction plan.',
+tr_dmaic_t1:'What is the DMAIC order?|Define, Measure, Analyze, Improve, Control|Measure, Define, Control, Analyze, Improve|Analyze, Define, Improve, Measure, Control|0|D-M-A-I-C: Define, Measure, Analyze, Improve and Control.',
+tr_dmaic_t2:'When is DMAIC recommended?|For large, long-term plant-level projects, such as reducing scrap with significant savings|For any minor defect of the shift|Only for supplier audits|0|It is the Six Sigma statistical control tool for large projects.',
+tr_dmaic_t3:'In the weighted Pareto, a vote of 9 means…|Barely critical|Highly critical|It is discarded|1|1 is less critical, 3 critical and 9 highly critical, per the team criterion.',
+tr_dmaic_t4:'With an 80-20 focus, the vital few are…|The causes that add up to about 80% of the score|The causes with the lowest score|All causes equally|0|They are the few causes that concentrate most of the effect; they are marked in red.',
+tr_dmaic_t5:'In a hypothesis test, Ho represents…|What the team wants to prove|The situation with no difference or effect, which is put to the test|Always the customer result|1|Ho is the null hypothesis: no difference or effect. Ha is the alternative.',
+tr_dmaic_t6:'If p is less than α…|Ho is not rejected|Ho is rejected: there is statistical evidence for Ha|The experiment is void|1|A p below α is enough evidence to reject Ho.',
+tr_dmaic_t7:'A 95% confidence level equals…|α = 0.95|α = 0.05|α = 0.5|1|α = 1 − confidence = 0.05.',
+tr_dmaic_t8:'What does the Control phase deliver?|Control plan, SPC charts and standardization|Only the Project Charter|The list of customer voices|0|Control keeps the improvement: control plan, SPC, standards and reaction plan.',
+tr_dmaic_ps:'Case: scrap reduction project in injection molding. In the pilot, 1,000 units were inspected with 35 defects (1 opportunity per unit). The team voted five causes 1/3/9 and the totals were A=40, B=30, C=15, D=10 and E=5. They also compared two molds with a hypothesis test and obtained p = 0.031.',
+tr_dmaic_p1:'What is the DPMO of the pilot?|n|35000|1|35 / (1,000 × 1) × 1,000,000 = 35,000 DPMO.',
+tr_dmaic_p2:'With an 80% focus, how many causes are the vital few (in red)?|n|3|0|Cumulative: A 40%, B 70%, C 85%. The cause that crosses 80% (C) is included; D and E are trivial.',
+tr_dmaic_p3:'With 99% confidence (α = 0.01) and p = 0.031, what decision applies?|m|Reject Ho~Do not reject Ho~Confirm Ha with certainty|1|0.031 is greater than 0.01, so Ho is not rejected. At 95% it would be rejected.',
+tr_dmaic_p4:'To compare the mean weight of two molds with data pasted from Excel, which test do you choose?|m|1 mean vs target~2 means (Welch)~2 proportions|1|Two samples of a continuous variable: 2 means (Welch).',
+tr_doe_s1:'Define response and factors|Choose a measurable response variable and 2 to 5 factors you can control. Define a realistic low (−) and high (+) level for each.|Example: response = strength (N); A = temperature (200 / 230 °C); B = pressure (60 / 80 bar).',
+tr_doe_s2:'Plan the runs|A 2^k design has 2^k combinations. Decide how many replicates (n) you will run and randomize the order to avoid bias.|Example: 3 factors = 2^3 = 8 runs; with n = 2 that is 16 runs.',
+tr_doe_s3:'Run and record|Run each combination respecting the levels and record the response in the DOE matrix. Do not skip any run.|Example: (1) = 45, a = 52, b = 48, ab = 60.',
+tr_doe_s4:'Calculate effects and ANOVA|A factor effect is the mean response at the high level minus the mean at the low level. Review the effects Pareto and the ANOVA table.|Example: effect of A = (52 + 60)/2 − (48 + 45)/2 = 9.5.',
+tr_doe_s5:'Interpret and confirm|If there are significant interactions, interpret them before the main effects. Set the factors at the best setting and run a confirmation test.|Example: A and B at the high level give the highest strength; confirm with 10 parts.',
+tr_doe_t1:'In a 2^k design, k is…|The number of replicates|The number of factors, each with 2 levels|The number of responses|1|With k factors of 2 levels there are 2^k combinations.',
+tr_doe_t2:'The advantage of the factorial over changing one factor at a time is…|It uses fewer factors|It evaluates several factors and their interactions at the same time|It needs no data|1|It reveals interactions that one-factor-at-a-time cannot detect.',
+tr_doe_t3:'A factor effect is calculated as…|Mean at the high level minus mean at the low level|The sum of all responses|The largest value minus the smallest|0|It is the average change in response when going from low to high.',
+tr_doe_t4:'An interaction means that…|Two factors are measured with the same instrument|The effect of one factor depends on the level of another|The factors have no influence|1|With an interaction, one factor effect changes with the level of the other.',
+tr_doe_t5:'Without replicates (n = 1), how is the error estimated with 3 or more factors?|By pooling interactions of order 3 or higher, assuming they are negligible|It can never be estimated|By using the mean of the responses|0|Walpole, section 15.3: high-order interactions are pooled.',
+tr_doe_t6:'What are replicates for?|To estimate pure error and allow the F test|To reduce the number of factors|To avoid randomizing|0|Without error there is no F test; replicates provide it.',
+tr_doe_t7:'An effect with p below α is…|Statistically significant|Negligible|A data entry error|0|A p below α is evidence that the effect is real.',
+tr_doe_t8:'Before interpreting main effects you should review…|The color of the chart|The significant interactions|The file name|1|With an interaction, a main effect on its own can mislead.',
+tr_doe_ps:'Case: 2^2 experiment without replicates to improve the strength (N) of a part. Factor A = temperature and factor B = pressure, each with low and high levels. Results: (1) = 45, a = 52, b = 48, ab = 60.',
+tr_doe_p1:'How many runs does a 2^4 design without replicates have?|n|16|0|2^4 = 16 runs.',
+tr_doe_p2:'What is the effect of A? (mean at high − mean at low)|n|9.5|0.05|(52 + 60)/2 − (48 + 45)/2 = 56 − 46.5 = 9.5.',
+tr_doe_p3:'What is the effect of B?|n|5.5|0.05|(48 + 60)/2 − (45 + 52)/2 = 54 − 48.5 = 5.5.',
+tr_doe_p4:'With 2 factors and no replicates, can the F significance test be done?|m|Yes, always~No: there is no error term; add replicates (n ≥ 2) or more factors~Yes, using any effect as the error|1|As the system states: with 2 factors and n = 1 the error cannot be estimated.'
+});
+
+Object.assign(I18N.ko,{
+tr_mode_tools:'도구',tr_mode_train:'교육',tr_chip:'교육',tr_code:'과정',tr_ring_hint:'드래그하여 회전 · 앞쪽 카드를 클릭하면 교육이 열립니다',tr_open:'교육 시작',tr_back_home:'홈',tr_back_train:'교육으로 돌아가기',tr_progress:'진행률',
+tr_tab_guide:'단계별 가이드',tr_tab_theory:'이론 시험',tr_tab_pract:'실습 시험',tr_locked:'가이드의 5단계를 모두 완료 표시하면 두 시험이 열립니다.',
+tr_step:'{m}단계 중 {n}단계',tr_do:'해야 할 일',tr_ex:'실습 예시',tr_practice:'도구에서 실습하기',tr_done:'단계 완료 표시',tr_done_ok:'✔ 단계 완료',tr_prev:'이전',
+tr_th_intro:'도구의 개념과 기준에 대한 객관식 {n}문항입니다. 합격 기준: {m}%.',tr_pr_intro:'{n}문항의 실습 사례입니다. 현장에서처럼 계산하고 분류하고 판단하세요. 합격 기준: {m}%.',
+tr_best:'최고 점수',tr_att:'응시 횟수',tr_min:'최소 기준',tr_status:'상태',tr_pass:'합격',tr_fail:'불합격 · 최소 {m}%',tr_start:'시험 시작',tr_retry:'다시 응시',tr_submit:'채점하기',tr_answered:'응답함',tr_score:'{n}문항 중 {s}개 정답 · {p}%',
+tr_case:'실습 사례',tr_answer_ph:'답 입력',tr_tol:'허용 오차 ±{t} · 소수점은 점(.)으로 입력',tr_right:'정답',
+tr_sub_8d:'8D 교육: 봉쇄부터 종결까지',tr_sub_9b:'9가지 기본 감사 교육',tr_sub_2p:'개선 전후 비교 교육',tr_sub_dmaic:'식스 시그마 5단계 교육',tr_sub_doe:'2^k 요인 설계 교육',
+tr_desc_8d:'고객 문제를 D1부터 D8까지 이끄는 방법을 배웁니다: 팀 구성, 문제 기술, 봉쇄, 근본 원인, 조치, 검증, 예방, 종결. 실습 가이드와 두 가지 시험이 포함됩니다.',tr_desc_9b:'IPPM이 높거나 스크랩, 설비 정지가 있을 때 공정의 9가지 기본을 감사하고 검증된 PDCA 계획으로 종결하는 방법을 배웁니다. 실습 가이드와 두 가지 시험이 포함됩니다.',tr_desc_2p:'명백한 개선을 전후 패널, 봉쇄, 검증으로 문서화하는 방법을 배웁니다. 실습 가이드와 두 가지 시험이 포함됩니다.',tr_desc_dmaic:'정의, 측정, 분석, 개선, 관리 단계를 진행하며 단계마다 알맞은 도구를 선택하는 방법을 배웁니다. 실습 가이드와 두 가지 시험이 포함됩니다.',tr_desc_doe:'2개에서 5개 요인의 2^k 요인 실험을 계획, 실행, 해석하는 방법을 배웁니다. 실습 가이드와 두 가지 시험이 포함됩니다.',
+tr_8d_s1:'D1–D2 · 팀과 문제|팀(리더, 품질, 생산, 기술)을 구성하고 데이터로 문제를 기술합니다: 무엇을, 어디서, 언제, 얼마나. 책임 추궁이나 원인 추정은 하지 않습니다.|예시: Insulator 500개 중 12개에서 플래시 발생, 로트 2,400, 3라인, 고객이 발견(2.4%).',
+tr_8d_s2:'D3 · 봉쇄|즉시 고객을 보호합니다: 공장, 운송 중, 고객 측 재고를 분리하고 100% 선별합니다. 담당자와 일자를 정합니다. 임시 조치입니다.|예시: GP12에서 3,000개 100% 선별 및 녹색 라벨로 출하 인증.',
+tr_8d_s3:'D4 · 근본 원인|Ishikawa와 5 Why를 사용합니다. 발생 원인, 검출 원인, 시스템 원인을 구분하고 각각을 의견이 아닌 데이터로 검증합니다.|예시: 발생 = 형체결력 부족; 검출 = 관리계획서에 플래시가 없음; 시스템 = 금형 교체 후 조건을 점검하지 않음.',
+tr_8d_s4:'D5–D6 · 조치와 검증|각 원인에 대한 영구 시정조치를 담당자와 일자와 함께 정합니다. 감사 체크리스트로 현장에서 실제로 효과가 있는지 검증합니다.|예시: 형체결력 상향, 관리계획서에 플래시 추가, 3교대 감사 결과 플래시 없음.',
+tr_8d_s5:'D7–D8 · 예방과 종결|PFMEA, 관리계획서, 작업표준을 갱신하고 유사 공정에 수평 전개합니다. 보고서를 종결하고 팀을 격려합니다.|예시: PFMEA 개정 C, 관리계획서 개정 D, 1라인과 2라인에 교훈 공유.',
+tr_8d_t1:'8D는 언제 사용하도록 권장합니까?|체계적 분석이 필요한 고객 문제나 복잡한 문제|명백한 해결책이 있는 경미한 스크랩에만|내부 IPPM 감사에만|0|8D는 외부 또는 복잡한 문제용이며, 명백한 것은 2 Panel, 내부 문제는 9B를 사용합니다.',
+tr_8d_t2:'D3(봉쇄)의 목적은 무엇입니까?|근본 원인을 찾는 것|분석하는 동안 고객을 즉시 보호하는 것|팀을 격려하는 것|1|봉쇄는 임시 조치이며 근본 원인을 기다리지 않고 고객을 보호합니다.',
+tr_8d_t3:'좋은 문제 기술(D2)에는 무엇이 포함됩니까?|누구의 잘못인지|추정 원인과 해결책|데이터로 표현한 무엇을, 어디서, 언제, 얼마나|2|책임이나 사전 해결책 없이 데이터로 사실을 기술합니다.',
+tr_8d_t4:'검출 근본 원인이란?|불량이 발생하게 만든 조건|불량이 고객에게 도달하도록 허용한 관리의 실패|항상 교육 부족|1|발생: 왜 만들어졌는가. 검출: 왜 걸러내지 못했는가. 시스템: 왜 체계가 허용했는가.',
+tr_8d_t5:'5 Why는 언제 멈춥니까?|책임자에 도달했을 때|제거하면 재발을 막을 수 있고 검증 가능한 실행 가능한 원인에 도달했을 때|정확히 다섯 번 질문했을 때|1|5는 지침일 뿐이며 실행 가능하고 검증 가능한 원인에서 멈춥니다.',
+tr_8d_t6:'영구 시정조치(D5)는…|근본 원인을 제거하여 봉쇄를 해제할 수 있게 한다|100% 선별과 같다|담당자와 일자가 필요 없다|0|영구 시정이 검증되면 봉쇄를 해제합니다.',
+tr_8d_t7:'D6에서 확인하는 것은?|고객이 보고서를 승인했는지|시정조치가 현장에서 실제로 효과가 있는지|벌금이 지불되었는지|1|D6은 현장에서 증거로 조치의 유효성을 검증합니다.',
+tr_8d_t8:'재발 방지(D7)에는 무엇이 포함됩니까?|보고서 종결만|팀 리더 교체|PFMEA, 관리계획서, 작업표준 갱신 및 유사 공정 전개|2|예방이란 이곳과 유사 공정에서 문제가 재발하지 않도록 시스템을 바꾸는 것입니다.',
+tr_8d_ps:'사례: 고객이 Insulator 로트 2,400(3라인)에서 받은 500개 샘플 중 12개에서 플래시를 보고했습니다. 공장에는 재고 3,000개, 운송 중 1,200개가 있습니다. 분석 결과 형체결력이 낮고(발생 원인) 관리계획서에 플래시 검사가 없었습니다(미검출 원인).',
+tr_8d_p1:'고객이 샘플에서 보고한 플래시 불량률은 몇 %입니까? (D2 데이터)|n|2.4|0.05|12 / 500 = 2.4%.',
+tr_8d_p2:'공장 재고와 운송 중 재고를 100% 선별한다면 최소 몇 개를 봉쇄해야 합니까?|n|4200|0|3,000 + 1,200 = 4,200개이며 고객 측 재고는 별도입니다.',
+tr_8d_p3:'관리계획서에 플래시 검사가 없었습니다. 어떤 유형의 근본 원인입니까?|m|발생~검출~시스템|1|불량을 걸러내지 못했으므로 검출 원인입니다. 형체결력 부족이 발생 원인입니다.',
+tr_8d_p4:'형체결력을 올린 후 체크리스트로 3교대를 현장 감사했고 플래시가 없습니다. 어디에 문서화합니까?|m|D4~D6~D8|1|D6에서 시정조치가 현장에서 유효한지 검증합니다.',
+tr_9b_s1:'1단계 · 정의|내부 문제와 영향받는 지표를 기술합니다: GP12 IPPM, 스크랩 또는 설비 정지. 무엇을, 어디서, 얼마나인지 수치로 나타냅니다.|예시: 3라인, GP12에서 2,000개 중 7개 NOK = 3,500 IPPM, 목표 1,000.',
+tr_9b_s2:'2단계 · 9가지 기본 감사|각 기본을 현장 작업 장소에서 확인합니다. 사진, 기록, 직접 관찰 같은 객관적 증거와 함께 OK 또는 NOK로 표시합니다.|예시: 작업표준이 공정에 없고 작업자가 구버전 인쇄물을 사용 = 사진과 함께 NOK.',
+tr_9b_s3:'발견 사항 분석|문제를 설명하는 NOK의 우선순위를 정합니다. 각 이상 상태가 왜 존재하는지 물으며 증상에서 멈추지 않습니다.|예시: 개정본을 현장에 배포할 책임자가 없어서 작업표준이 없었음.',
+tr_9b_s4:'3단계 · 조치 계획(PDCA)|중요한 NOK마다 담당자와 일자가 있는 조치를 정합니다. PDCA의 Plan과 Do입니다.|예시: 모든 공정에 최신 작업표준 비치, 개정 관리 책임자로 감독자 지정.',
+tr_9b_s5:'검증 및 종결|조치를 실행했는지가 아니라 지표로 유효성을 검증합니다. 지표가 개선되지 않으면 재개하고, 명확한 NOK 없이 문제가 지속되면 8D나 DOE로 확대합니다.|예시: 3라인 IPPM이 4주 연속 1,000 미만.',
+tr_9b_t1:'9B 감사는 언제 권장됩니까?|복잡한 외부 고객 클레임|내부 문제: GP12의 높은 IPPM, 높은 스크랩 또는 설비 정지|해결책이 명백하고 사진만 필요할 때|1|9B는 회사와 공정의 내부 문제용입니다.',
+tr_9b_t2:'9B는 무엇을 점검합니까?|공정의 논리적 조건과 실패 가능 지점|교육 기록만|고객 청구서만|0|공정의 논리적 조건과 그것이 실패할 수 있는 곳을 점검합니다.',
+tr_9b_t3:'기본 항목을 OK로 표시할 때 유효한 증거는?|누군가 말로 확인함|기록, 사진 또는 현장 직접 관찰|항상 그렇게 해왔음|1|감사는 객관적 증거에 기반합니다.',
+tr_9b_t4:'감사에서 NOK 발견 사항에는 무엇이 필요합니까?|담당자와 일자가 있는 조치|기록만|작업자가 동의하지 않으면 무시|0|중요한 NOK는 모두 담당자와 일자가 있는 조치 계획에 들어갑니다.',
+tr_9b_t5:'9가지 기본 감사는 어디서 실시합니까?|사무실에서 보고서로|작업이 이루어지는 현장 공정에서|이메일로|1|작업 장소에서 실제 공정을 관찰하며 감사합니다.',
+tr_9b_t6:'PDCA 사이클에서 Check란?|계획을 쓰는 것|지표로 조치가 유효했는지 검증하는 것|직원을 교육하는 것|1|Check는 결과를 목표와 비교하여 유효성을 확인합니다.',
+tr_9b_t7:'DOE 필요 스위치를 켠다는 것은 무슨 뜻입니까?|근본 원인을 찾지 못해 실험이 필요하다|보고서가 이미 종결되었다|고객이 DOE를 요청했다|0|현재 분석으로 근본 원인을 찾지 못했을 때 켭니다.',
+tr_9b_t8:'IPPM이란?|내부에서 검출한 백만 개당 불량품 수|고객의 검사|설비 정지 지수|0|IPPM: 내부(예: GP12)에서 측정한 백만 개당 불량 부품 수.',
+tr_9b_ps:'사례: 3라인에서 GP12가 2,000개를 검사하여 7개 NOK를 발견했습니다. 목표는 1,000 IPPM입니다. 현장 감사에서 작업표준이 공정에 없고 작업자가 구버전 인쇄물을 사용하는 것이 관찰되었습니다.',
+tr_9b_p1:'3라인의 IPPM은 얼마입니까?|n|3500|1|7 / 2,000 × 1,000,000 = 3,500 IPPM.',
+tr_9b_p2:'GP12의 높은 IPPM이라는 내부 문제에 시스템이 권장하는 방법론은?|m|8D~9B~2 Panel|1|9B는 내부 문제용입니다: GP12의 높은 IPPM, 스크랩, 정지.',
+tr_9b_p3:'구버전 작업표준을 감사에서 어떻게 기록합니까?|m|문서가 있으므로 OK~증거(사진)와 지정된 조치가 있는 NOK~사소하므로 생략|1|관찰된 이상 상태는 객관적 증거와 담당자 및 일자가 있는 조치를 갖춘 NOK입니다.',
+tr_9b_p4:'조치 계획의 유효성에 대한 올바른 검증은?|m|담당자가 조치 완료에 서명~3라인 IPPM이 목표까지 떨어지고 유지됨~새 작업표준을 인쇄함|1|조치를 실행했는지가 아니라 지표로 결과를 검증합니다.',
+tr_2p_s1:'문제 기술|무슨 일이 어디서 얼마나 발생하는지 측정 가능한 수치로 한 문장에 씁니다. 해결책이 명백한지 확인하고, 아니면 8D나 DMAIC를 사용합니다.|예시: 포장에서 부품끼리 마찰로 스크래치: 확인한 500개 중 24개(4.8%).',
+tr_2p_s2:'개선 전 패널|이전 상태를 선명한 사진과 측정값으로 문서화합니다. 비교의 기준이 됩니다.|예시: 칸막이 없는 포장 사진과 스크래치 24개 집계.',
+tr_2p_s3:'봉쇄 및 즉시 조치|개선하는 동안 고객을 어떻게 보호하는지, 시행한 즉시 조치가 무엇인지 담당자와 일자와 함께 정합니다.|예시: 포장 시 100% 확인과 부품 사이 칸막이 설치.',
+tr_2p_s4:'개선 후 패널|같은 각도에서 사진을 찍고 같은 방법으로 측정합니다. 비교는 공정해야 합니다: 같은 수량, 같은 조건.|예시: 500개 확인, 스크래치 3개(0.6%).',
+tr_2p_s5:'조치 검증|개선이 유지되는지(PDCA 검증), 언제 다시 확인하는지, 누가 하는지 확인합니다. 분석은 QRQC-D 보드에 반영됩니다.|예시: 한 달간 칸막이 사용 주간 감사.',
+tr_2p_t1:'2 Panel은 언제 사용합니까?|문제가 복잡하고 원인을 모를 때|해결책이 명백하고 전후로 증명할 수 있을 때|공정 감사에만|1|해결책이 명백하므로 깊은 분석이 필요하지 않습니다.',
+tr_2p_t2:'두 패널은 무엇을 보여줍니까?|서로 다른 두 문제|개선 전 상태와 개선 후 상태|계획과 예산|1|비교 가능한 증거로 전과 후를 보여줍니다.',
+tr_2p_t3:'개선 후 패널의 좋은 증거는?|개선 전과 같은 각도와 같은 측정 방법을 사용한다|작업장 사진이면 아무거나 된다|데이터가 필요 없다|0|공정하게 비교하려면 조건이 동등해야 합니다.',
+tr_2p_t4:'봉쇄, 즉시 조치, 검증 블록은 어떤 사이클을 따릅니까?|PDCA|SIPOC|FMEA|0|계획, 실행, 확인, 조치의 PDCA 사이클로 진행합니다.',
+tr_2p_t5:'원인을 모르는 복잡한 문제는 무엇으로 다룹니까?|2 Panel|8D, DMAIC 또는 DOE|봉쇄만|1|2 Panel은 명백한 해결책용이며 복잡한 문제는 더 깊은 분석이 필요합니다.',
+tr_2p_t6:'개선을 정량화하려면 무엇을 보여주는 것이 좋습니까?|보기 좋은 사진만|전과 후를 비교한 불량 감소율|교대 이름|1|감소율이 결과를 측정 가능하게 만듭니다.',
+tr_2p_t7:'조치를 시행한 후 왜 검증합니까?|개선이 시간이 지나도 유지되는지 확인하려고|양식을 채우려고|개선 전 패널을 지우려고|0|유지되지 않는 개선은 문제가 다시 발생하게 합니다.',
+tr_2p_t8:'ROCA에 분석을 입력하면…|인쇄하기 전에는 아무 일도 일어나지 않는다|QRQC-D 보드에 자동으로 반영된다|페이지를 닫으면 삭제된다|1|ROCA는 부분 분석도 QRQC-D에 자동으로 반영합니다.',
+tr_2p_ps:'사례: 포장에서 부품끼리 마찰로 스크래치가 발생했습니다. 개선 전 500개 확인 중 24개에서 스크래치가 발견되었습니다. 부품 사이에 칸막이를 설치했습니다. 개선 후 500개를 확인했고 3개에 스크래치가 있었습니다.',
+tr_2p_p1:'개선 전 스크래치 불량률은 몇 %였습니까?|n|4.8|0.05|24 / 500 = 4.8%.',
+tr_2p_p2:'개선 후 스크래치 불량률은 몇 %입니까?|n|0.6|0.05|3 / 500 = 0.6%.',
+tr_2p_p3:'불량의 상대 감소율은 몇 %입니까?|n|87.5|0.2|(4.8 − 0.6) / 4.8 = 87.5%.',
+tr_2p_p4:'이 사례가 완전한 8D가 아니라 2 Panel에 적합한 이유는?|m|해결책이 명백하고 전후 비교로 증명되기 때문~복잡한 고객 클레임이기 때문~데이터가 없기 때문|0|해결책이 명백하고 비교로 증명될 때 2 Panel을 사용합니다.',
+tr_dmaic_s1:'정의|프로젝트 차터(데이터를 포함한 문제, SMART 목표, 범위, 팀)를 작성합니다. SIPOC을 완성하고 고객의 소리를 CTQ로 바꿉니다.|예시: 1라인부터 3라인의 사출 스크랩을 6개월 안에 4.8%에서 2.0%로 감축.',
+tr_dmaic_s2:'측정|데이터 계획을 정의하고 측정 시스템(R&R)을 검증하며 DPMO와 시그마 수준으로 기준선을 계산합니다.|예시: 1,000개 중 불량 35개 = 35,000 DPMO, 시그마 수준 3.31.',
+tr_dmaic_s3:'분석|1/3/9 가중 파레토(80-20은 빨간색)로 우선순위를 정하고 Ishikawa와 5 Why로 원인을 찾아 가설 검정(Ho, Ha, 90/95/99%)으로 확인합니다.|예시: 핵심 원인 3개의 파레토; Ishikawa가 분쇄재를 가리킴; 두 금형 t 검정에서 p가 0.0001 미만.',
+tr_dmaic_s4:'개선|영향도 대 용이성 매트릭스로 해결책을 선정하고 요인이 여러 개면 DOE로 검증하며 확대 전에 파일럿으로 시험합니다.|예시: 분쇄기 교체와 분쇄재 청소; 3라인에서 2주간 파일럿.',
+tr_dmaic_s5:'관리|관리계획서, SPC 차트를 정하고 PFMEA와 작업표준을 표준화하여 개선을 유지합니다. 이탈 시 대응을 정의합니다.|예시: 부품 무게 I-MR 차트, 주간 검토, 문서화된 대응 계획.',
+tr_dmaic_t1:'DMAIC의 순서는?|정의, 측정, 분석, 개선, 관리|측정, 정의, 관리, 분석, 개선|분석, 정의, 개선, 측정, 관리|0|D-M-A-I-C: 정의, 측정, 분석, 개선, 관리.',
+tr_dmaic_t2:'DMAIC는 언제 권장됩니까?|큰 절감이 있는 스크랩 감축처럼 공장 수준의 장기 대형 프로젝트|교대 중 발생한 사소한 불량|협력업체 감사에만|0|대형 프로젝트를 위한 식스 시그마 통계적 관리 도구입니다.',
+tr_dmaic_t3:'가중 파레토에서 9점 투표의 의미는?|거의 중요하지 않음|매우 중요함|제외됨|1|1은 덜 중요, 3은 중요, 9는 매우 중요하며 팀의 판단에 따릅니다.',
+tr_dmaic_t4:'80-20 관점에서 핵심 소수(vital few)란?|점수의 약 80%를 누적하는 원인들|점수가 가장 낮은 원인들|모든 원인을 동일하게|0|효과의 대부분을 차지하는 소수의 원인이며 빨간색으로 표시합니다.',
+tr_dmaic_t5:'가설 검정에서 Ho는 무엇을 나타냅니까?|팀이 증명하려는 것|차이나 효과가 없는 상태로 검정 대상이 되는 것|항상 고객의 결과|1|Ho는 귀무가설로 차이나 효과가 없다는 것입니다. Ha는 대립가설입니다.',
+tr_dmaic_t6:'p가 α보다 작으면…|Ho를 기각하지 않는다|Ho를 기각한다: Ha를 뒷받침하는 통계적 증거가 있다|실험이 무효가 된다|1|p가 α보다 작으면 Ho를 기각할 충분한 증거가 있습니다.',
+tr_dmaic_t7:'신뢰수준 95%는 무엇과 같습니까?|α = 0.95|α = 0.05|α = 0.5|1|α = 1 − 신뢰수준 = 0.05.',
+tr_dmaic_t8:'관리 단계의 산출물은?|관리계획서, SPC 차트, 표준화|프로젝트 차터만|고객의 소리 목록|0|관리 단계는 관리계획서, SPC, 표준, 대응 계획으로 개선을 유지합니다.',
+tr_dmaic_ps:'사례: 사출 스크랩 감축 프로젝트. 파일럿에서 1,000개를 검사하여 불량 35개를 발견했습니다(개당 기회 1). 팀이 다섯 원인에 1/3/9로 투표했고 합계는 A=40, B=30, C=15, D=10, E=5였습니다. 또한 두 금형을 가설 검정으로 비교하여 p = 0.031을 얻었습니다.',
+tr_dmaic_p1:'파일럿의 DPMO는 얼마입니까?|n|35000|1|35 / (1,000 × 1) × 1,000,000 = 35,000 DPMO.',
+tr_dmaic_p2:'80% 기준에서 핵심 소수(빨간색) 원인은 몇 개입니까?|n|3|0|누적: A 40%, B 70%, C 85%. 80%를 넘는 원인(C)까지 포함하고 D와 E는 사소한 원인입니다.',
+tr_dmaic_p3:'신뢰수준 99%(α = 0.01), p = 0.031일 때 올바른 결정은?|m|Ho를 기각한다~Ho를 기각하지 않는다~Ha를 확실히 확정한다|1|0.031은 0.01보다 크므로 Ho를 기각하지 않습니다. 95%라면 기각합니다.',
+tr_dmaic_p4:'엑셀에서 붙여 넣은 데이터로 두 금형의 평균 무게를 비교할 때 어떤 검정을 선택합니까?|m|1 평균 대 목표값~2 평균(Welch)~2 비율|1|연속 변수의 두 표본이므로 2 평균(Welch)입니다.',
+tr_doe_s1:'반응과 요인 정의|측정 가능한 반응 변수와 제어 가능한 2개에서 5개의 요인을 선택합니다. 각 요인의 현실적인 저수준(−)과 고수준(+)을 정합니다.|예시: 반응 = 강도(N); A = 온도(200 / 230 °C); B = 압력(60 / 80 bar).',
+tr_doe_s2:'실험 계획|2^k 설계에는 2^k개의 조합이 있습니다. 반복 수(n)를 정하고 편향을 피하도록 실행 순서를 무작위로 합니다.|예시: 요인 3개 = 2^3 = 8회; n = 2이면 16회.',
+tr_doe_s3:'실행 및 기록|수준을 지켜 각 조합을 실행하고 DOE 행렬에 반응을 기록합니다. 어떤 실행도 빠뜨리지 않습니다.|예시: (1) = 45, a = 52, b = 48, ab = 60.',
+tr_doe_s4:'효과와 ANOVA 계산|요인의 효과는 고수준 평균 반응에서 저수준 평균 반응을 뺀 값입니다. 효과 파레토와 ANOVA 표를 확인합니다.|예시: A의 효과 = (52 + 60)/2 − (48 + 45)/2 = 9.5.',
+tr_doe_s5:'해석 및 확인|유의한 교호작용이 있으면 주효과보다 먼저 해석합니다. 요인을 최적 조건으로 설정하고 확인 실험을 실행합니다.|예시: A와 B를 고수준으로 하면 강도가 가장 높음; 10개로 확인.',
+tr_doe_t1:'2^k 설계에서 k는?|반복 수|각각 2수준인 요인의 수|반응의 수|1|2수준 요인이 k개이면 2^k개의 조합이 있습니다.',
+tr_doe_t2:'한 번에 한 요인만 바꾸는 방식 대비 요인 설계의 장점은?|더 적은 요인을 사용한다|여러 요인과 교호작용을 동시에 평가한다|데이터가 필요 없다|1|한 번에 한 요인씩으로는 알 수 없는 교호작용을 볼 수 있습니다.',
+tr_doe_t3:'요인의 효과는 어떻게 계산합니까?|고수준 평균에서 저수준 평균을 뺀다|모든 반응의 합|최댓값에서 최솟값을 뺀다|0|저수준에서 고수준으로 바꿀 때 반응의 평균 변화입니다.',
+tr_doe_t4:'교호작용이란?|두 요인을 같은 계측기로 측정한다|한 요인의 효과가 다른 요인의 수준에 따라 달라진다|요인이 영향을 주지 않는다|1|교호작용이 있으면 한 요인의 효과가 다른 요인의 수준에 따라 바뀝니다.',
+tr_doe_t5:'반복이 없을 때(n = 1) 요인이 3개 이상이면 오차를 어떻게 추정합니까?|무시할 수 있다고 가정하고 3차 이상 교호작용을 합쳐서|절대 추정할 수 없다|반응의 평균을 사용해서|0|Walpole 15.3절: 고차 교호작용을 합쳐서 오차로 사용합니다.',
+tr_doe_t6:'반복은 무엇을 위한 것입니까?|순수 오차를 추정하여 F 검정을 가능하게 하려고|요인 수를 줄이려고|무작위화를 피하려고|0|오차가 없으면 F 검정을 할 수 없고 반복이 이를 제공합니다.',
+tr_doe_t7:'p가 α보다 작은 효과는…|통계적으로 유의하다|무시할 수 있다|입력 오류이다|0|p가 α보다 작으면 효과가 실제라는 증거입니다.',
+tr_doe_t8:'주효과를 해석하기 전에 먼저 확인할 것은?|그래프의 색상|유의한 교호작용|파일 이름|1|교호작용이 있으면 주효과만으로는 오해할 수 있습니다.',
+tr_doe_ps:'사례: 부품의 강도(N)를 개선하기 위한 반복 없는 2^2 실험입니다. 요인 A = 온도, 요인 B = 압력이며 각각 저수준과 고수준이 있습니다. 결과: (1) = 45, a = 52, b = 48, ab = 60.',
+tr_doe_p1:'반복 없는 2^4 설계는 몇 회 실행합니까?|n|16|0|2^4 = 16회.',
+tr_doe_p2:'A의 효과는? (고수준 평균 − 저수준 평균)|n|9.5|0.05|(52 + 60)/2 − (48 + 45)/2 = 56 − 46.5 = 9.5.',
+tr_doe_p3:'B의 효과는?|n|5.5|0.05|(48 + 60)/2 − (45 + 52)/2 = 54 − 48.5 = 5.5.',
+tr_doe_p4:'요인 2개에 반복이 없을 때 F 유의성 검정을 할 수 있습니까?|m|예, 항상~아니요: 오차항이 없으므로 반복(n ≥ 2) 또는 더 많은 요인이 필요하다~예, 아무 효과나 오차로 사용하여|1|시스템 안내대로 요인 2개에 n = 1이면 오차를 추정할 수 없습니다.'
+});
+
+/* ===== ENTRENAMIENTO · guía práctica + examen teórico + examen práctico ===== */
+const TR_COL={'8d':'#66D4FF','9b':'#8AF0D8','2p':'#B2C4FF',dmaic:'#FFD26F',doe:'#FF8FA3'};
+const TR_KEY='hpm_train_v1',TR_PASS={th:80,pr:75},TR_NS=5,TR_NT=8,TR_NP=4;
+const TR_GO={dmaic:[[0,'charter'],[1,'base'],[2,'pareto'],[3,'sel'],[4,'cplan']]};
+let trainMode=false,trTool=null,trTab='guide',trStep=0,trEx=null,trReturn=null;
+const trLoad=()=>{try{return JSON.parse(localStorage.getItem(TR_KEY)||'{}')}catch(_){return{}}};
+const trData=tool=>{const d=trLoad()[tool]||{};return{steps:(d.steps||[]).concat([0,0,0,0,0]).slice(0,TR_NS),th:Object.assign({best:0,att:0,pass:false},d.th),pr:Object.assign({best:0,att:0,pass:false},d.pr)}};
+const trSave=(tool,d)=>{const a=trLoad();a[tool]=d;try{localStorage.setItem(TR_KEY,JSON.stringify(a))}catch(_){}};
+const trPct=tool=>{const d=trData(tool);return Math.round((d.steps.filter(Boolean).length+(d.th.pass?1:0)+(d.pr.pass?1:0))/(TR_NS+2)*100)};
+const trShuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+
+function trApply(){document.body.classList.toggle('train-mode',trainMode);
+ document.querySelectorAll('#modeSwitch button').forEach(b=>b.classList.toggle('on',(b.dataset.mode==='train')===trainMode));
+ document.querySelectorAll('.rcard').forEach(c=>{const m=c.dataset.m,p=c.querySelector('p'),code=c.querySelector('.rc-code'),chip=c.querySelector('.rc-chip');if(!p||!code||!chip)return;
+  if(!c.dataset.o0){c.dataset.o0=code.textContent;c.dataset.o1=chip.textContent}
+  if(trainMode){p.dataset.i18n='tr_sub_'+m;code.textContent=t('tr_code')+' '+c.dataset.o0.replace(/\D/g,'');chip.textContent=t('tr_chip')+' · '+trPct(m)+'%'}
+  else{p.dataset.i18n='portal_'+m+'_sub';code.textContent=c.dataset.o0;chip.textContent=c.dataset.o1}
+  p.textContent=t(p.dataset.i18n)});}
+function trMode(on){trainMode=!!on;trApply();const h=document.querySelector('.r3-hint');if(h)h.setAttribute('data-i18n',trainMode?'tr_ring_hint':'ring_hint'),h.textContent=t(trainMode?'tr_ring_hint':'ring_hint')}
+
+const _trShowMethod=showMethod;
+showMethod=function(type){_trShowMethod(type);const m=M_INFO[type];if(!m)return;const btn=document.getElementById('mdOpen');if(!btn.dataset.i18nO)btn.dataset.i18nO=btn.dataset.i18n||'';
+ if(trainMode){document.getElementById('mdKicker').textContent=t('tr_chip').toUpperCase()+' · '+t(m.k);document.getElementById('mdSub').textContent=t('tr_sub_'+type);document.getElementById('mdDesc').textContent=t('tr_desc_'+type);btn.removeAttribute('data-i18n');btn.textContent=t('tr_open');btn.onclick=()=>{closeMethod();openTraining(type)}}
+ else if(btn.dataset.i18nO){btn.dataset.i18n=btn.dataset.i18nO;btn.textContent=t(btn.dataset.i18nO)}};
+
+const TR_APPS=['eightDApp','auditApp','twoPanelApp','dmaicApp','doeApp'];
+function openTraining(tool){trTool=tool;trTab='guide';trEx=null;const d=trData(tool);const first=d.steps.findIndex(x=>!x);trStep=first<0?0:first;trReturn=null;
+ document.body.classList.remove('on-home');document.body.classList.add('in-tools','in-train');activeModule='train';
+ document.getElementById('homeScreen').hidden=true;document.getElementById('appHero').hidden=true;TR_APPS.forEach(i=>document.getElementById(i).hidden=true);
+ document.getElementById('trainScreen').hidden=false;document.getElementById('appFooter').hidden=false;document.title=t('tr_chip')+' · '+t(M_INFO[tool].k)+' | ROCA | HPM';trRender();trBackSync();window.scrollTo({top:0,behavior:'smooth'})}
+const _trOpenModule=openModule;
+openModule=function(m){_trOpenModule(m);document.getElementById('trainScreen').hidden=true;document.body.classList.remove('in-train');trBackSync()};
+const _trShowHome=showHome;
+showHome=function(){trReturn=null;document.getElementById('trainScreen').hidden=true;document.body.classList.remove('in-train');_trShowHome();trApply();trBackSync()};
+const _trSetLang=setLanguage;
+setLanguage=function(l){_trSetLang(l);trApply();if(!document.getElementById('trainScreen').hidden)trRender();trBackSync()};
+function trBackSync(){const b=document.getElementById('trBack');if(!b)return;const show=!!trReturn&&document.body.classList.contains('in-tools')&&!document.body.classList.contains('in-train');b.hidden=!show;if(show)b.textContent='← '+t('tr_back_train')}
+
+function trPractice(){const tool=trTool;trReturn=tool;openModule(tool);const g=TR_GO[tool]&&TR_GO[tool][trStep];if(g){try{dmaicGo(g[0]);dmaicPickTool(g[1])}catch(_){}}trReturn=tool;trBackSync()}
+function trTab_(k){if(k!=='guide'&&trData(trTool).steps.some(x=>!x))return;trTab=k;trEx=null;trRender()}
+function trGo(i){trStep=Math.max(0,Math.min(TR_NS-1,i));trRender()}
+function trMark(){const d=trData(trTool);d.steps[trStep]=1;trSave(trTool,d);if(trStep<TR_NS-1)trStep++;trRender()}
+function trStepData(i){const p=t('tr_'+trTool+'_s'+(i+1)).split('|');return{ti:p[0],what:p[1],ex:p[2]}}
+function trQ(kind,i){const p=t('tr_'+trTool+(kind==='th'?'_t':'_p')+i).split('|');if(kind==='th')return{q:p[0],opts:[p[1],p[2],p[3]],c:+p[4],why:p[5],type:'m'};
+ if(p[1]==='m')return{q:p[0],type:'m',opts:p[2].split('~'),c:+p[3],why:p[4]};return{q:p[0],type:'n',a:parseFloat(p[2]),tol:parseFloat(p[3]),why:p[4]}}
+function trStart(kind){const n=kind==='th'?TR_NT:TR_NP,perm={};for(let i=1;i<=n;i++){const q=trQ(kind,i);if(q.type==='m')perm[i]=trShuf(q.opts.map((_,j)=>j))}trEx={kind,perm,ans:{},res:null};trRender()}
+function trAns(i,v){trEx.ans[i]=v;const box=document.querySelector('[data-trq="'+i+'"]');if(box){box.querySelectorAll('.trn-opt').forEach(o=>o.classList.toggle('on',+o.dataset.v===v))}trChk()}
+function trNum(i,v){trEx.ans[i]=v;trChk()}
+function trChk(){const b=document.getElementById('trSubmit');if(!b)return;const n=trEx.kind==='th'?TR_NT:TR_NP;let k=0;for(let i=1;i<=n;i++)if(trEx.ans[i]!==undefined&&trEx.ans[i]!=='')k++;b.disabled=k<n;const c=document.getElementById('trCount');if(c)c.textContent=k+' / '+n}
+function trGrade(){const kind=trEx.kind,n=kind==='th'?TR_NT:TR_NP;let ok=0;const res={};for(let i=1;i<=n;i++){const q=trQ(kind,i),a=trEx.ans[i];let g=false;if(q.type==='m')g=a===q.c;else{const v=parseFloat(String(a).replace(',','.'));g=Number.isFinite(v)&&Math.abs(v-q.a)<=q.tol+1e-9}res[i]=g;if(g)ok++}
+ const pct=Math.round(ok/n*100),pass=pct>=TR_PASS[kind],d=trData(trTool),r=d[kind];r.att++;r.best=Math.max(r.best,pct);r.pass=r.pass||pass;trSave(trTool,d);trEx.res={ok,n,pct,pass,per:res};trRender();window.scrollTo({top:document.getElementById('trainScreen').offsetTop,behavior:'smooth'})}
+
+function trRender(){const el=document.getElementById('trainScreen');if(!el||!trTool)return;const tool=trTool,d=trData(tool),m=M_INFO[tool],pct=trPct(tool),unlocked=d.steps.every(Boolean);el.style.setProperty('--tc',TR_COL[tool]);
+ const tab=(k,l,extra)=>`<button type="button" class="trn-tab${trTab===k?' on':''}${k!=='guide'&&!unlocked?' lock':''}" onclick="trTab_('${k}')">${esc(l)}${extra||''}</button>`;
+ const body=trTab==='guide'?trGuide(d):trExam(trTab,d,unlocked);
+ el.innerHTML=`<div class="trn-head"><button type="button" class="trn-back" onclick="showHome()">← ${esc(t('tr_back_home'))}</button><div class="trn-ttl"><small>${esc(t('tr_chip'))}</small><h2>${esc(t(m.k))}</h2><p>${esc(t('tr_sub_'+tool))}</p></div><div class="trn-prog"><b>${pct}%</b><i><s style="width:${pct}%"></s></i><small>${esc(t('tr_progress'))}</small></div></div>
+<div class="trn-tabs" role="tablist">${tab('guide','1 · '+t('tr_tab_guide'),`<em>${d.steps.filter(Boolean).length}/${TR_NS}</em>`)}${tab('th','2 · '+t('tr_tab_theory'),d.th.pass?'<em class="ok">✔</em>':!unlocked?'<em>🔒</em>':'')}${tab('pr','3 · '+t('tr_tab_pract'),d.pr.pass?'<em class="ok">✔</em>':!unlocked?'<em>🔒</em>':'')}</div>${!unlocked&&trTab==='guide'?`<p class="trn-lock">🔒 ${esc(t('tr_locked'))}</p>`:''}<div class="trn-body">${body}</div>`;if(trEx&&!trEx.res)trChk()}
+function trGuide(d){const s=trStepData(trStep),done=d.steps[trStep];
+ return`<div class="trn-guide"><ol class="trn-steps">${Array.from({length:TR_NS},(_,i)=>{const p=trStepData(i);return`<li><button type="button" class="${i===trStep?'on':''}${d.steps[i]?' done':''}" onclick="trGo(${i})"><i>${d.steps[i]?'✔':i+1}</i><span>${esc(p.ti)}</span></button></li>`}).join('')}</ol>
+<div class="trn-card"><small class="trn-k">${esc(t('tr_step',{n:trStep+1,m:TR_NS}))}</small><h3>${esc(s.ti)}</h3><div class="trn-lbl">${esc(t('tr_do'))}</div><p>${esc(s.what)}</p><div class="trn-ex"><div class="trn-lbl">${esc(t('tr_ex'))}</div><p>${esc(s.ex)}</p></div>
+<div class="trn-act"><button type="button" class="trn-btn ghost" onclick="trGo(${trStep-1})" ${trStep===0?'disabled':''}>← ${esc(t('tr_prev'))}</button><button type="button" class="trn-btn" onclick="trPractice()">🛠 ${esc(t('tr_practice'))}</button><button type="button" class="trn-btn pri${done?' is-done':''}" onclick="trMark()">${done?esc(t('tr_done_ok')):esc(t('tr_done'))+' →'}</button></div></div></div>`}
+function trExam(kind,d,unlocked){const r=d[kind];if(!unlocked)return`<p class="trn-lock">🔒 ${esc(t('tr_locked'))}</p>`;const n=kind==='th'?TR_NT:TR_NP;
+ if(!trEx||trEx.kind!==kind)return`<div class="trn-card trn-intro"><h3>${esc(t(kind==='th'?'tr_tab_theory':'tr_tab_pract'))}</h3><p>${esc(t(kind==='th'?'tr_th_intro':'tr_pr_intro',{n,m:TR_PASS[kind]}))}</p><div class="trn-stats"><div><small>${esc(t('tr_best'))}</small><b>${r.best}%</b></div><div><small>${esc(t('tr_att'))}</small><b>${r.att}</b></div><div><small>${esc(t('tr_min'))}</small><b>${TR_PASS[kind]}%</b></div><div><small>${esc(t('tr_status'))}</small><b class="${r.pass?'ok':''}">${r.pass?'✔ '+esc(t('tr_pass')):'—'}</b></div></div><div class="trn-act"><button type="button" class="trn-btn pri" onclick="trStart('${kind}')">${esc(t(r.att?'tr_retry':'tr_start'))} →</button></div></div>`;
+ const res=trEx.res;let h='';
+ if(res)h+=`<div class="trn-result ${res.pass?'ok':'ko'}"><b>${esc(res.pass?t('tr_pass'):t('tr_fail',{m:TR_PASS[kind]}))}</b><span>${esc(t('tr_score',{s:res.ok,n:res.n,p:res.pct}))}</span></div>`;
+ if(kind==='pr')h+=`<div class="trn-card trn-case"><div class="trn-lbl">${esc(t('tr_case'))}</div><p>${esc(t('tr_'+trTool+'_ps'))}</p></div>`;
+ for(let i=1;i<=n;i++){const q=trQ(kind,i),a=trEx.ans[i],g=res&&res.per[i];
+  h+=`<div class="trn-q${res?(g?' good':' bad'):''}" data-trq="${i}"><div class="trn-qh"><i>${i}</i><p>${esc(q.q)}</p></div>`;
+  if(q.type==='m')h+=`<div class="trn-opts">${trEx.perm[i].map((oi,j)=>`<button type="button" class="trn-opt${a===oi?' on':''}${res&&oi===q.c?' right':''}${res&&a===oi&&oi!==q.c?' wrong':''}" data-v="${oi}" ${res?'disabled':''} onclick="trAns(${i},${oi})"><b>${'ABC'[j]}</b><span>${esc(q.opts[oi])}</span></button>`).join('')}</div>`;
+  else h+=`<div class="trn-num"><input type="text" inputmode="decimal" class="tx" value="${esc(a===undefined?'':a)}" ${res?'disabled':''} placeholder="${esc(t('tr_answer_ph'))}" oninput="trNum(${i},this.value)"><small>${esc(t('tr_tol',{t:q.tol}))}</small>${res?`<span class="trn-key">${esc(t('tr_right'))}: <b>${q.a}</b></span>`:''}</div>`;
+  if(res)h+=`<p class="trn-why">${g?'✔':'✘'} ${esc(q.why)}</p>`;h+='</div>'}
+ h+=res?`<div class="trn-act"><button type="button" class="trn-btn ghost" onclick="trTab_('guide')">← ${esc(t('tr_tab_guide'))}</button><button type="button" class="trn-btn pri" onclick="trStart('${kind}')">${esc(t('tr_retry'))} →</button></div>`:`<div class="trn-act sticky"><span class="trn-cnt"><b id="trCount">0 / ${n}</b> ${esc(t('tr_answered'))}</span><button type="button" id="trSubmit" class="trn-btn pri" disabled onclick="trGrade()">${esc(t('tr_submit'))}</button></div>`;
+ return h}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#modeSwitch button');if(b)trMode(b.dataset.mode==='train')});
 
 HPMSync.ready.then(()=>{
 loadAux();applyI18n();newReport();renderList();renderAudit();renderTwoPanel();renderDMAIC();renderDOE();showHome();
